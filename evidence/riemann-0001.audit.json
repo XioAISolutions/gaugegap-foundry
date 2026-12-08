@@ -1,0 +1,288 @@
+{
+  "schema": "gaugegap.riemann_check_audit.v1",
+  "source": "Instagram reel DgKv_pGlb3B (@connordavis.ai, 2026-11-25); upstream records observed via GitHub API 2026-12-01",
+  "checked_at": "2026-12-01",
+  "records": [
+    {
+      "kind": "original_release",
+      "author": "Levent Alpoge, working with Claude",
+      "date": "2026-11-20",
+      "primary_note": "https://alpo.ge/remark.pdf",
+      "mirror_repo": "tamnd/riemann-lean",
+      "mirror_url": "https://github.com/tamnd/riemann-lean",
+      "mirror_source_commit": "9110120cdc195ee8d2fb08d2adac8b1747912d8f",
+      "mirror_source_commit_message": "Add the Lean source of the release of 2026-11-20, with citation, hashes and checks",
+      "mirror_head_commit": "54f24d40f22dda515b978dfacfb3164991d30317",
+      "community_mirror_repo": "leanprover-community/riemann-hypothesis",
+      "community_mirror_url": "https://github.com/leanprover-community/riemann-hypothesis",
+      "community_mirror_observed": {
+        "at": "2026-12-01",
+        "stargazers": 1657,
+        "forks": 577,
+        "note": "commit not pinned here; see the tamnd mirror for the pinned source commit"
+      },
+      "reported_lines_about": 17000000,
+      "reported_files_about": 175187,
+      "counts_provenance": "as reported in announcement coverage of the 2026-11-20 release; not re-measured here -- this packet downloads nothing at that scale",
+      "development_window": "2026-10-06 to 2026-11-16",
+      "development_window_provenance": "announcement coverage"
+    },
+    {
+      "kind": "compact_rewrite",
+      "repo": "lsernau/grh-lean",
+      "url": "https://github.com/lsernau/grh-lean",
+      "head_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+      "head_commit_message": "Lean proof of GRH",
+      "head_date": "2026-11-25T20:38:07Z",
+      "author": "Luke Sernau, with colleagues at Anthropic, and Claude",
+      "editions": {
+        "grh": {
+          "lines_about": 300000,
+          "note": "readable edition"
+        },
+        "grh-compact": {
+          "lines_about": 76000,
+          "modules": 794,
+          "layout": {
+            "src/Lib": 573,
+            "src/New": 219
+          },
+          "note": "same five theorems; the edition this packet targets"
+        }
+      },
+      "lean_toolchain": "leanprover/lean4:v4.35.0",
+      "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "theorems": [
+        "riemannHypothesis",
+        "riemannZeta_eq_zero_re",
+        "LFunction_ne_zero_of_half_lt_re",
+        "LFunction_eq_zero_re",
+        "LFunction_eq_zero_re_of_isPrimitive"
+      ],
+      "observed_at": "2026-12-01",
+      "observed_stargazers": 1260,
+      "observed_forks": 151,
+      "status_note": "Upstream README: machine checks only; no mathematician has read it through; no paper accompanies it."
+    },
+    {
+      "kind": "independent_check_compact",
+      "repo": "mrubinst/grh-lean-compact-check",
+      "url": "https://github.com/mrubinst/grh-lean-compact-check",
+      "checked_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+      "checked_at": "2026-11-26T05:36:00Z",
+      "host": "UWaterloo cpu160",
+      "lean": "v4.35.0",
+      "mathlib": "56a00585",
+      "modules_total": 794,
+      "built": 795,
+      "replay_ok": 794,
+      "replay_bad": 0,
+      "build_wall": "27:58.23",
+      "build_max_rss_kb": 9140112,
+      "axioms": {
+        "riemannHypothesis": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "riemannZeta_eq_zero_re": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LFunction_ne_zero_of_half_lt_re": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LFunction_eq_zero_re": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LFunction_eq_zero_re_of_isPrimitive": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "comparator": {
+        "command": "lake comparator --paranoid --inadvisably-no-sandbox",
+        "kernels": [
+          "con-leche",
+          "con-ron",
+          "lean4lean",
+          "lean_default",
+          "lean_paranoid",
+          "nanoda"
+        ],
+        "result": "all six kernels accept",
+        "duration": "2026-11-26T00:33:06Z to 2026-11-26T05:34:49Z",
+        "con_leche_declarations": 204583,
+        "con_ron_declarations": 204583
+      },
+      "statements_note": "src/Statements.lean identical, apart from blank lines, to the one in the original development checked 2026-11-20/21."
+    },
+    {
+      "kind": "endorsement",
+      "body": "Lean Focused Research Organization and Mathlib Initiative",
+      "date": "2026-11-21",
+      "statement": "full confidence the formalisation is correct; certify the statement and the formalisation",
+      "statement_provenance": "joint statement, 2026-11-21; paraphrased here, not quoted"
+    },
+    {
+      "kind": "dissenting_note",
+      "id": "preprints.org 202611.2463",
+      "url": "https://www.preprints.org/manuscript/202611.2463",
+      "status": "not peer-reviewed",
+      "claim": "argues that a machine-checked derivation does not settle the hypothesis in the ordinary sense",
+      "disposition": "recorded, not hidden; contested, not resolved here"
+    }
+  ],
+  "local_checks": [
+    {
+      "name": "axioms_exactly_three_standard",
+      "status": "passed",
+      "problems": [],
+      "input": "recorded #print axioms output, independent check 2026-11-26 (not a live run)",
+      "detail": {
+        "riemannHypothesis": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "riemannZeta_eq_zero_re": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LFunction_ne_zero_of_half_lt_re": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LFunction_eq_zero_re": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LFunction_eq_zero_re_of_isPrimitive": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "name": "comparator_six_kernels_accept",
+      "status": "passed",
+      "problems": [],
+      "input": "recorded comparator log lines, independent check 2026-11-26 (not a live run)",
+      "detail": {
+        "lean_default": true,
+        "lean_paranoid": true,
+        "lean4lean": true,
+        "nanoda": true,
+        "con-leche": true,
+        "con-ron": true
+      }
+    },
+    {
+      "name": "modules_replay_794_of_794",
+      "status": "passed",
+      "problems": [],
+      "input": "recorded status line, independent check 2026-11-26 (not a live run)",
+      "detail": {
+        "modules_total": 794,
+        "built": 795,
+        "replay_ok": 794,
+        "replay_bad": 0
+      }
+    },
+    {
+      "name": "statement_identifier_matches_mathlib",
+      "status": "passed",
+      "problems": [],
+      "input": "recorded Main.lean line and Mathlib definition (via GitHub code search, 2026-12-01)",
+      "detail": {
+        "theorem_line": "theorem riemannHypothesis : RiemannHypothesis := New.zeta_zeros_on_line New.grh",
+        "definition": "def RiemannHypothesis : Prop := ... s.re = 1 / 2"
+      }
+    },
+    {
+      "name": "comparator_json_challenge_vs_main",
+      "status": "passed",
+      "problems": [],
+      "input": "transcribed grh-compact/comparator.json, 2026-12-01",
+      "detail": {
+        "challenge_module": "Challenge",
+        "solution_module": "Main",
+        "theorem_names": [
+          "riemannHypothesis",
+          "riemannZeta_eq_zero_re",
+          "LFunction_ne_zero_of_half_lt_re",
+          "LFunction_eq_zero_re",
+          "LFunction_eq_zero_re_of_isPrimitive"
+        ]
+      }
+    },
+    {
+      "name": "records_shape_valid",
+      "status": "passed",
+      "problems": [],
+      "input": "pinned records in this module, observed 2026-12-01",
+      "detail": {
+        "n_records": 5
+      }
+    },
+    {
+      "name": "sorry_only_in_challenge",
+      "status": "passed",
+      "problems": [],
+      "input": "documented upstream layout: sorry by design only in Challenge.lean; lake build does not build it",
+      "detail": {
+        "violations": []
+      }
+    }
+  ],
+  "local_checks_passed": true,
+  "sorry_policy": {
+    "violations": []
+  },
+  "lean_available_in_sandbox": {
+    "lean": false,
+    "lake": false,
+    "elan": false,
+    "any": false
+  },
+  "full_lean_compile": {
+    "status": "not_run",
+    "reason": "lean_not_available_in_sandbox",
+    "commands": [
+      "git clone https://github.com/lsernau/grh-lean.git",
+      "cd grh-lean/grh-compact",
+      "lake exe cache get",
+      "lake build",
+      "lake env lean scripts/PrintAxioms.lean",
+      "lake comparator --paranoid --inadvisably-no-sandbox"
+    ],
+    "upstream_resources": {
+      "build": "1-2 hours on 12 cores, 24 GB memory",
+      "comparator": "allow 64 GB memory and a few hours"
+    },
+    "toolchain_required": {
+      "lean": "leanprover/lean4:v4.35.0",
+      "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    },
+    "foundry_toolchain_note": "GaugeGap formal/lean pins leanprover/lean4:v4.11.0 with Mathlib v4.11.0; this packet needs v4.35.0, a separate toolchain, not the Foundry's."
+  },
+  "kill_criteria_triggered": [],
+  "passed": true,
+  "claim_boundary": "Verification packet for the checkability of a published Lean formalisation only; it records machine-check reports and the commands to repeat them, and it does not claim the Clay Mathematics Institute award, human understanding of the argument, or anything beyond the listed records.",
+  "scope_note": "passed=true here means the LOCAL checks over RECORDED outputs pass and no kill criterion fired. It is not a live Lean run: the full compile is not_run above, and the packet re-measures nothing at the scale of the original archive."
+}
