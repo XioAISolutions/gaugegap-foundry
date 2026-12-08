@@ -1,0 +1,23 @@
+{
+  "schema": "gaugegap.clock_diamond_audit.v1",
+  "source": "Instagram carousel Dfa0yx2jUUl slide 6 (Grant), geometry only",
+  "clock_symmetry_residual_30deg": 6.004449063730082e-16,
+  "clock_symmetry_residual_90deg": 6.004449063730082e-16,
+  "combined_symmetry_residual_30deg": 0.5176380902050415,
+  "combined_symmetry_residual_90deg": 6.004449063730082e-16,
+  "symmetry_gap": "D12_clock_to_D4_combined",
+  "chord_audit": {
+    "chords": 66,
+    "crossing_pairs": 495,
+    "distinct_interior_points": 301,
+    "centre_crossing_pairs": 15,
+    "max_multiplicity": 15
+  },
+  "tesseract": {
+    "vertices": 16,
+    "edges": 32,
+    "projected_points_distinct": 16
+  },
+  "passed": true,
+  "claim_boundary": "Finite geometry of a drawn figure only; not a quantum clock, not a theory of time, and not evidence for the Emerald Tablets or any metaphysical claim in the source caption."
+}
