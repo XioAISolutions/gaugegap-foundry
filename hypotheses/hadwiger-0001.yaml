@@ -1,0 +1,68 @@
+id: hadwiger-0001
+track: Geometry Forge
+model: finite_illumination_and_shadow_boundary_check
+scope: finite sampled illumination checks on four named convex bodies (cube, unit sphere, ellipsoid with axes 1.0/0.7/0.45, scaled octahedron with axes 1.0/0.8/0.6), registered against the Hadwiger covering result of Aiger, Har-Peled and Zuzic (arXiv:2611.32334, v3 2026-11-27) -- sampled points and a shadow-boundary length proxy only
+claim: >
+  On each of the four named bodies, eight illumination directions
+  suffice for the sampled boundary points: a deterministic greedy set
+  cover over a fixed candidate pool covers every sampled point with
+  at most eight directions (exactly eight for the cube, whose eight
+  corner samples each need a distinct direction in the pool), and
+  the shortest shadow-boundary length proxy over a fixed axis pool
+  is under 12 with six equal arcs each under 2, in each body's given
+  normalisation. This claim is about finite sampled checkability
+  only.
+prediction:
+  observable: finite_illumination_cover_and_shadow_proxy_audit
+  expected_shape:
+    bodies: [cube, sphere, ellipsoid, octahedron]
+    directions_suffice_at_most: 8
+    cube_directions_used: 8
+    cube_corner_lower_bound: 8
+    uncovered_sampled_points: 0
+    shadow_length_proxy_under: 12
+    six_arc_length_each_under: 2
+    sphere_shadow_length_about: 6.283185
+    cube_shadow_length_about: 8.485281
+    paper_answer: 8
+    lean_formalisation_rerun: not_run
+controls:
+  paper_arxiv: 2611.32334
+  paper_version_observed: v3, 2026-11-27
+  candidate_pool: fibonacci_sphere_1500_plus_cube_corners_plus_axes
+  axis_pool: fibonacci_sphere_200_plus_axes_plus_cube_corners
+  illumination_rule: dot(direction, normal) < 0 for every active outward normal
+  ellipsoid_axes: [1.0, 0.7, 0.45]
+  octahedron_axes: [1.0, 0.8, 0.6]
+validation:
+  required:
+    - greedy_cover_uses_at_most_eight_directions_per_body
+    - greedy_cover_leaves_zero_sampled_points_uncovered
+    - cube_cover_uses_exactly_eight_and_each_direction_is_needed
+    - cube_corners_need_eight_directions_in_candidate_pool
+    - shadow_length_proxy_under_12_and_six_arcs_each_under_2
+    - sphere_shadow_length_matches_two_pi
+    - cube_shadow_hexagon_matches_six_sqrt_two
+    - naive_two_plus_six_uncovered_count_recorded_as_found
+    - lean_formalisation_recorded_not_run
+kill_criteria:
+  - a body needs more than eight directions for its sampled points
+  - sampled points are left uncovered by the registered cover
+  - output states the sampled checks settle the theorem for all convex bodies
+  - output states the shadow proxy is the paper's Delta-length
+  - a Lean run is claimed passed without the run on record
+  - output calls this a new argument or a re-derivation of the paper's result
+status: active
+claim_boundary: >
+  Finite sampled checks on four named bodies only; sampled points are
+  not a proof for all convex bodies, the shadow-boundary length is a
+  Euclidean proxy in a fixed normalisation and not the paper's
+  Delta-length, and nothing here re-runs the paper's Lean
+  formalisation or registers new mathematics.
+notes:
+  - 'Source is the Google Research LinkedIn post of about 2026-11-30; full verdicts in docs/hadwiger-claimcheck.md.'
+  - 'Unlike riemann-0001, which can only record machine-check reports about an artefact too large to re-run here, this packet runs its own finite geometry; what it cannot do is cover all convex bodies, which is where the paper''s argument lives.'
+  - 'A sampled cover can use fewer directions than the continuous body needs (sphere and ellipsoid samples are covered by three directions here); counts below eight are sampling artefacts, recorded as found.'
+  - 'The naive 2+6 sketch (axis pair plus one inward direction per equal shadow arc) leaves sampled points dark on the cube and octahedron; the paper chooses its axis and arc directions with more care, and the shortfall is recorded rather than hidden.'
+  - 'Proof idea found by an experimental Gemini 4 Carbon harness and formal verification in Lean 4 produced by an agentic harness, as disclosed in the paper and post; neither is re-run here.'
+  - 'Implementation in src/gaugegap/hadwiger_check.py; evidence in evidence/hadwiger-0001.audit.json.'
