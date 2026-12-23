@@ -1,0 +1,365 @@
+{
+  "schema": "gaugegap.hadwiger_check_audit.v1",
+  "source": "Google Research LinkedIn post of about 2026-11-30; arXiv:2611.32334 v3 (2026-11-27)",
+  "checked_at": "2026-12-15",
+  "paper": {
+    "arxiv": "2611.32334",
+    "title": "Hadwiger's Covering Conjecture in Three Dimensions",
+    "authors": [
+      "Dror Aiger",
+      "Sariel Har-Peled",
+      "Goran Zuzic"
+    ],
+    "version_observed": "v3, 2026-11-27",
+    "answer": 8,
+    "statement": "every 3D convex body can be covered by eight smaller positive homothetic copies; equivalently, eight illumination directions always suffice",
+    "proof_sketch_as_reported": "two opposite directions illuminate everything except the shadow boundary; a short shadow boundary (Delta-length < 12) splits into six arcs of Delta-length < 2; six directions cover the boundary and two cover the rest, totalling eight; the bound uses John's position, mean width < 3 and the Cauchy perimeter formula",
+    "ai_workflow_as_disclosed": "proof idea found by an experimental Gemini 4 Carbon harness with minimal human steering; humans verified the mathematics and prepared the presentation; an agentic Gemini 4 Carbon harness produced the formal verification in Lean 4",
+    "provenance": "Google Research LinkedIn post of about 2026-11-30 and the arXiv abstract, as recorded 2026-12-01; the Lean formalisation is reported there and is not re-run here"
+  },
+  "method": {
+    "illumination_rule": "direction v illuminates a sampled point when dot(v, n) < 0 for every active outward normal n",
+    "candidate_pool_size": 1514,
+    "cover_algorithm": "deterministic greedy set cover over the candidate pool; ties break toward the earliest candidate. A sampled cover can use fewer directions than the continuous body needs (the sphere and ellipsoid samples are covered by three directions here, which the continuous sphere is not), so counts below eight are sampling artefacts, recorded as found; the registered check is at most eight",
+    "shadow_length": "Euclidean length of the shadow boundary in each body's given normalisation, shortest over a fixed axis pool; a proxy for, not a reproduction of, the paper's Delta-length in John's position"
+  },
+  "bodies": {
+    "cube": {
+      "sampled_boundary_points": 770,
+      "greedy_directions_used": 8,
+      "greedy_uncovered": 0,
+      "directions": [
+        [
+          -0.038078,
+          0.998666,
+          0.034882
+        ],
+        [
+          0.6202,
+          -0.002001,
+          -0.784441
+        ],
+        [
+          0.006383,
+          0.997332,
+          -0.072726
+        ],
+        [
+          -0.9872,
+          -0.000667,
+          0.159484
+        ],
+        [
+          0.054384,
+          0.995997,
+          0.070934
+        ],
+        [
+          -0.101599,
+          0.994663,
+          -0.017971
+        ],
+        [
+          0.072566,
+          -0.003336,
+          0.997358
+        ],
+        [
+          -0.72721,
+          -0.00467,
+          -0.686399
+        ]
+      ],
+      "shadow_boundary": {
+        "axis": [
+          -0.104278,
+          0.98995,
+          0.095528
+        ],
+        "length_proxy": 8.485281,
+        "six_arc_lengths": [
+          1.414214,
+          1.414214,
+          1.414214,
+          1.414214,
+          1.414214,
+          1.414214
+        ],
+        "loop_points": 6
+      },
+      "naive_two_plus_six": {
+        "directions": 8,
+        "uncovered_sampled_points": 2,
+        "sampled_points": 770,
+        "note": "finite sketch only: equal arcs and midpoint directions are cruder than the paper's choice of axis and arc directions, so a nonzero uncovered count here does not touch the theorem; it is recorded, not hidden"
+      }
+    },
+    "sphere": {
+      "sampled_boundary_points": 3000,
+      "greedy_directions_used": 3,
+      "greedy_uncovered": 0,
+      "directions": [
+        [
+          -0.224764,
+          0.726484,
+          0.649386
+        ],
+        [
+          0.246484,
+          -0.686458,
+          -0.684121
+        ],
+        [
+          -0.283907,
+          0.653102,
+          0.702036
+        ]
+      ],
+      "shadow_boundary": {
+        "axis": [
+          0.055731,
+          0.085427,
+          -0.994785
+        ],
+        "length_proxy": 6.283165,
+        "six_arc_lengths": [
+          1.047194,
+          1.047194,
+          1.047194,
+          1.047194,
+          1.047194,
+          1.047194
+        ],
+        "loop_points": 720
+      },
+      "naive_two_plus_six": {
+        "directions": 8,
+        "uncovered_sampled_points": 0,
+        "sampled_points": 3000,
+        "note": "finite sketch only: equal arcs and midpoint directions are cruder than the paper's choice of axis and arc directions, so a nonzero uncovered count here does not touch the theorem; it is recorded, not hidden"
+      }
+    },
+    "ellipsoid": {
+      "sampled_boundary_points": 3000,
+      "greedy_directions_used": 3,
+      "greedy_uncovered": 0,
+      "directions": [
+        [
+          -0.239292,
+          0.871915,
+          -0.427205
+        ],
+        [
+          0.174599,
+          -0.87992,
+          0.441878
+        ],
+        [
+          0.026714,
+          0.878586,
+          -0.476837
+        ]
+      ],
+      "shadow_boundary": {
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "length_proxy": 3.655632,
+        "six_arc_lengths": [
+          0.609272,
+          0.609272,
+          0.609272,
+          0.609272,
+          0.609272,
+          0.609272
+        ],
+        "loop_points": 720
+      },
+      "naive_two_plus_six": {
+        "directions": 8,
+        "uncovered_sampled_points": 0,
+        "sampled_points": 3000,
+        "note": "finite sketch only: equal arcs and midpoint directions are cruder than the paper's choice of axis and arc directions, so a nonzero uncovered count here does not touch the theorem; it is recorded, not hidden"
+      }
+    },
+    "octahedron": {
+      "sampled_boundary_points": 482,
+      "greedy_directions_used": 6,
+      "greedy_uncovered": 0,
+      "directions": [
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          -0.732103,
+          -0.678452,
+          -0.061054
+        ],
+        [
+          -0.04089,
+          0.782522,
+          0.621279
+        ],
+        [
+          0.015856,
+          0.75984,
+          -0.649917
+        ],
+        [
+          -0.805155,
+          0.593062,
+          0.001854
+        ],
+        [
+          0.820599,
+          0.57038,
+          -0.035828
+        ]
+      ],
+      "shadow_boundary": {
+        "axis": [
+          -0.866455,
+          0.487437,
+          0.107985
+        ],
+        "length_proxy": 2.8,
+        "six_arc_lengths": [
+          0.466667,
+          0.466667,
+          0.466667,
+          0.466667,
+          0.466667,
+          0.466667
+        ],
+        "loop_points": 4
+      },
+      "naive_two_plus_six": {
+        "directions": 8,
+        "uncovered_sampled_points": 4,
+        "sampled_points": 482,
+        "note": "finite sketch only: equal arcs and midpoint directions are cruder than the paper's choice of axis and arc directions, so a nonzero uncovered count here does not touch the theorem; it is recorded, not hidden"
+      }
+    }
+  },
+  "cube_corner_lower_bound": {
+    "corner_samples": 8,
+    "max_corners_per_candidate_direction": 1,
+    "directions_needed_at_least": 8,
+    "note": "over the candidate pool each direction illuminates at most one cube corner sample, so seven directions leave a corner dark; this is the finite shadow of the cube being the extremal body for the number eight"
+  },
+  "local_checks": [
+    {
+      "name": "cube_eight_directions_suffice_on_samples",
+      "status": "passed",
+      "detail": {
+        "directions_used": 8,
+        "uncovered": 0,
+        "sampled_points": 770
+      }
+    },
+    {
+      "name": "cube_shadow_proxy_under_12_six_arcs_under_2",
+      "status": "passed",
+      "detail": {
+        "length_proxy": 8.485281,
+        "max_arc_length": 1.414214,
+        "axis": [
+          -0.104278,
+          0.98995,
+          0.095528
+        ]
+      }
+    },
+    {
+      "name": "sphere_eight_directions_suffice_on_samples",
+      "status": "passed",
+      "detail": {
+        "directions_used": 3,
+        "uncovered": 0,
+        "sampled_points": 3000
+      }
+    },
+    {
+      "name": "sphere_shadow_proxy_under_12_six_arcs_under_2",
+      "status": "passed",
+      "detail": {
+        "length_proxy": 6.283165,
+        "max_arc_length": 1.047194,
+        "axis": [
+          0.055731,
+          0.085427,
+          -0.994785
+        ]
+      }
+    },
+    {
+      "name": "ellipsoid_eight_directions_suffice_on_samples",
+      "status": "passed",
+      "detail": {
+        "directions_used": 3,
+        "uncovered": 0,
+        "sampled_points": 3000
+      }
+    },
+    {
+      "name": "ellipsoid_shadow_proxy_under_12_six_arcs_under_2",
+      "status": "passed",
+      "detail": {
+        "length_proxy": 3.655632,
+        "max_arc_length": 0.609272,
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "octahedron_eight_directions_suffice_on_samples",
+      "status": "passed",
+      "detail": {
+        "directions_used": 6,
+        "uncovered": 0,
+        "sampled_points": 482
+      }
+    },
+    {
+      "name": "octahedron_shadow_proxy_under_12_six_arcs_under_2",
+      "status": "passed",
+      "detail": {
+        "length_proxy": 2.8,
+        "max_arc_length": 0.466667,
+        "axis": [
+          -0.866455,
+          0.487437,
+          0.107985
+        ]
+      }
+    },
+    {
+      "name": "cube_corners_need_eight_directions_in_pool",
+      "status": "passed",
+      "detail": {
+        "corner_samples": 8,
+        "max_corners_per_candidate_direction": 1,
+        "directions_needed_at_least": 8,
+        "note": "over the candidate pool each direction illuminates at most one cube corner sample, so seven directions leave a corner dark; this is the finite shadow of the cube being the extremal body for the number eight"
+      }
+    }
+  ],
+  "local_checks_passed": true,
+  "not_checked": [
+    "the theorem for all convex bodies (only four named bodies, sampled)",
+    "the paper's Delta-length bound (John's position, mean width and Cauchy perimeter steps are not reproduced)",
+    "the Lean 4 formalisation reported in the paper (not re-run here)",
+    "the covering formulation directly (the illumination formulation is used, via the standard equivalence)"
+  ],
+  "kill_criteria_triggered": [],
+  "passed": true,
+  "claim_boundary": "Finite sampled checks on four named bodies only; sampled points are not a proof for all convex bodies, the shadow-boundary length is a Euclidean proxy in a fixed normalisation and not the paper's Delta-length, and nothing here re-runs the paper's Lean formalisation or registers new mathematics.",
+  "scope_note": "passed=true here means the finite sampled checks on the four named bodies pass and no kill criterion fired. It is not a proof for all convex bodies and does not reproduce the paper's argument or its Lean check."
+}
