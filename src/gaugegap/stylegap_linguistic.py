@@ -164,8 +164,12 @@ def ngram_log_odds(docs_a: list[str], docs_b: list[str], n: int = 1,
         lo = math.log(pb / pa)
         var = 1.0 / (ya + prior) + 1.0 / (yb + prior)
         scores[w] = lo / math.sqrt(var) if var > 0 else 0.0
-    ranked = sorted(scores.items(), key=lambda kv: kv[1], reverse=True)
-    return {"toward_b": ranked[:top_k], "toward_a": ranked[-top_k:][::-1]}
+    # Most words tie on a small corpus, and ``vocab`` is a set, so its order
+    # changes with the interpreter's hash seed. Break ties by the word itself or
+    # the terms returned differ from run to run.
+    toward_b = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))
+    toward_a = sorted(scores.items(), key=lambda kv: (kv[1], kv[0]))
+    return {"toward_b": toward_b[:top_k], "toward_a": toward_a[:top_k]}
 
 
 def screening_protocol(human_docs: list[str], ai_docs: list[str],
