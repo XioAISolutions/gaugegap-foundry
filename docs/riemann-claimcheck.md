@@ -18,8 +18,17 @@ claim beyond the cited sources.
 | 5 | The write-up ran to 250,000 pages | Corrected — Alpoge said on 2026-11-23 that the figure was a joke |
 | 6 | The Clay award goes with it | Not yet — the Institute lists the problem as active, not awarded; its rules need publication, a two-year scrutiny period and broad acceptance |
 | 7 | The result covers the Generalised Riemann Hypothesis | Narrowed — the formalisation covers Dirichlet L-functions only, the first level; Dedekind zeta, Hecke L-functions and automorphic L-functions are not covered |
-| 8 | No one understands it yet | Supported — the upstream README says machine checks only; no mathematician has read it through, and no paper accompanies it |
+| 8 | No one understands it yet | Supported when observed on 2026-12-01 — the upstream README said machine checks only: no mathematician had read it through, and no paper accompanied it. Papers about the argument have appeared since, so this row is a dated record, not a current verdict (see "Since 2026-12-01") |
 | 9 | A dissenting note (preprints.org 202611.2463) | Recorded, not hidden — non-peer-reviewed; argues a machine-checked derivation does not settle the hypothesis in the ordinary sense; contested, not resolved here |
+
+## Since 2026-12-01
+
+Row 8 records what the upstream README said on 2026-12-01. Papers about
+the argument have been posted since, among them arXiv:2612.00887,
+arXiv:2612.03144, arXiv:2612.04205 and arXiv:2612.09198 (W. D. Banks,
+described in its abstract as expository). They were found by web search
+on 2026-12-23, and only search-result summaries were seen. They are not
+read, assessed or relied on here, and no other verdict depends on them.
 
 ## What is actually true
 
