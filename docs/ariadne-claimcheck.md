@@ -61,9 +61,10 @@ cited sources and the checks run here.
   synthetic ensemble, 10-bit amplitude) reconstructs a smooth
   field at 4.8 percent relative L1 and an SDF channel at
   2.6 percent, at 1.453 bits per point per channel with each
-  channel's amplitude range charged, against 28.1 and 26.2 percent
-  for scalar quantization at 2 bits per point plus the same range. That is the expected direction for any patch codebook
-  on smooth data. It exercises 6 of the reported 13 pattern
+  channel's amplitude range charged, against 28.1 and
+  26.2 percent for scalar quantization at 2 bits per point plus
+  the same range. That is the expected direction for any patch
+  codebook on smooth data. It exercises 6 of the reported 13 pattern
   bits, on a grid where coordinates are implicit, and it says
   nothing about Ariadne's accuracy on solver data — it exists
   so the packet contains one runnable rate-versus-error point
