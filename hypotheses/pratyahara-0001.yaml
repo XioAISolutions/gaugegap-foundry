@@ -6,7 +6,7 @@ claim: >
   A pratyahara code (start phoneme + closing marker) expands deterministically
   and losslessly to the interval of the ordered sutra list it names, giving a
   measurable lossless compression for phoneme classes (haL: 33 unique
-  consonants in 2 symbols, 97.4% glyph saving; aL: 42 unique phonemes, 97.7%);
+  consonants in 2 symbols, 96.1% glyph saving; aL: 42 unique phonemes, 97.7%);
   and the code aṆ is genuinely ambiguous, because the marker Ṇ closes two
   sutras, so a correct implementation must raise rather than guess.
 prediction:

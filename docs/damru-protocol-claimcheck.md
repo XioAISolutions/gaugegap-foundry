@@ -46,7 +46,9 @@ it asserts no claim beyond the cited sources.
 deterministic pratyahara expansion over the 43-token list, exact test
 vectors (aC = 9 vowels; haL = 34 tokens / 33 unique; aL = 43 / 42), the
 aṆ ambiguity raising instead of guessing, and compression metrics
-recomputed from the list (haL 97.4% glyph saving; aL 97.7%).
+recomputed from the list (haL 96.1% glyph saving; aL 97.7%). An earlier
+draft gave 97.4% for haL by setting the code's two symbols against the
+list's 76 glyphs; haL is written with three.
 
 ## Claim boundary
 

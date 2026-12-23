@@ -81,9 +81,19 @@ def test_T10_invalid_inputs_raise():
 
 def test_compression_metrics_recomputed():
     assert compress_report("aC")["glyph_saving_pct"] == 81.8
-    assert compress_report("haL")["glyph_saving_pct"] == 97.4
+    assert compress_report("haL")["glyph_saving_pct"] == 96.1
     assert compress_report("aL")["glyph_saving_pct"] == 97.7
+    assert compress_report("jhaṢ")["glyph_saving_pct"] == 73.3
     assert compress_report("jhaṢ")["ratio"] == "5:1"
+
+
+def test_glyph_saving_counts_the_code_in_glyphs_too():
+    """haL is two symbols but three glyphs; counting it as two overstated the saving."""
+    for code, glyphs in (("aC", 2), ("haL", 3), ("jhaṢ", 4)):
+        report = compress_report(code)
+        assert report["code_glyphs"] == glyphs
+        written_out = sum(len(p) for p in expand_unique(code))
+        assert report["glyph_saving_pct"] == round(100 * (1 - glyphs / written_out), 1)
 
 
 def test_audit_passes_with_claim_boundary():

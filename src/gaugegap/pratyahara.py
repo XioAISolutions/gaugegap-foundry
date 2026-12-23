@@ -122,7 +122,11 @@ def expand_unique(
 
 
 def compress_report(code: str, *, marker_occurrence: int | None = None) -> dict:
-    """Compression of one pratyahara vs its explicit unique phoneme list."""
+    """Compression of one pratyahara vs its explicit unique phoneme list.
+
+    ``glyph_saving_pct`` compares glyphs with glyphs. A code is two symbols
+    but not always two glyphs: haL is h, a, L.
+    """
     unique = expand_unique(code, marker_occurrence=marker_occurrence)
     explicit_glyphs = sum(len(p) for p in unique)
     return {
@@ -131,8 +135,9 @@ def compress_report(code: str, *, marker_occurrence: int | None = None) -> dict:
         "n_unique": len(unique),
         "explicit_glyphs": explicit_glyphs,
         "code_symbols": 2,
+        "code_glyphs": len(code),
         "ratio": f"{len(unique)}:1",
-        "glyph_saving_pct": round((1 - 2 / explicit_glyphs) * 100, 1),
+        "glyph_saving_pct": round((1 - len(code) / explicit_glyphs) * 100, 1),
     }
 
 
@@ -155,7 +160,7 @@ def build_audit() -> dict:
         and expansions["aC"] == ["a", "i", "u", "ṛ", "ḷ", "e", "o", "ai", "au"]
         and len(expansions["haL"]) == 33
         and len(expansions["aL"]) == 42
-        and reports["haL"]["glyph_saving_pct"] == 97.4
+        and reports["haL"]["glyph_saving_pct"] == 96.1
         and reports["aL"]["glyph_saving_pct"] == 97.7
         and ambiguity_raises
     )
