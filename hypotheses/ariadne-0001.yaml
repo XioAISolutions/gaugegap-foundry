@@ -1,0 +1,80 @@
+id: ariadne-0001
+track: Tokenizer Forge
+model: token_budget_arithmetic_and_synthetic_patch_baseline
+scope: finite audit of the 23-bit patch-token accounting in Ariadne (Lingsch, Mousavi, De Lorenzis, Mishra, arXiv:2612.19893v1, submitted 2026-12-12), plus a synthetic toy patch baseline on a 64x64 grid -- arithmetic and synthetic data only, no Ariadne code, weights or benchmarks run
+claim: >
+  The compression story of a 23-bit patch token is decided by
+  coordinate accounting: with raw float32 coordinates kept per
+  point, compression is capped at (3+F)/3 for F fields per point
+  however large patches grow (1.67x at F=2, 2.33x at F=4), so any
+  headline ratio above that cap is a statement about geometry
+  being carried inside the token budget, metadata included. Under
+  stated car-style assumptions (pressure plus 3-component wall
+  shear stress), a 2.2x coordinates-raw ratio and a 25.4x
+  geometry-encoded ratio are arithmetically consistent at about
+  16 points per patch with about 47 bits per patch beyond the
+  field tokens, for geometry and metadata together. A naive
+  synthetic patch scheme at the same 23-bit
+  budget reconstructs a smooth field and an SDF channel at lower
+  relative L1 error than scalar quantization at bracketing
+  bitrates. This claim is about finite auditability only.
+prediction:
+  observable: token_budget_and_synthetic_baseline_audit
+  expected_shape:
+    token_bits: 23
+    pattern_bits_reported: 13
+    amplitude_bits_reported: 10
+    pattern_vocabulary: 8192
+    amplitude_levels: 1024
+    joint_vocabulary: 8388608
+    coordinates_raw_ceiling_fields_2: 1.6667
+    coordinates_raw_ceiling_fields_4: 2.3333
+    car_style_points_per_patch_at_2p2x: 15.813
+    car_style_implied_metadata_bits_at_25p4x: 47.45
+    toy_bits_per_point_per_channel: 1.453125
+    toy_smooth_field_relative_l1_about: 0.048
+    toy_sdf_relative_l1_about: 0.026
+    toy_scalar_2bit_relative_l1_above: 0.25
+    paper_benchmarks_rerun: not_run
+    car_numbers_status: reported_not_checked
+controls:
+  paper_arxiv: 2612.19893
+  paper_version_observed: v1, submitted 2026-12-12
+  abstract_read: 2026-12-18
+  linkedin_source: Daniel Vikulov post, 2026-12-17, as relayed in the commissioning note
+  raw_storage: float32 coordinates plus float32 fields per point
+  token_scheme: one 23-bit token per field per patch
+  synthetic_grid: 64
+  synthetic_patch: 4
+  synthetic_codebook_size: 64
+  synthetic_training: Lloyd clustering on normalized patterns pooled from a 16-field synthetic ensemble disjoint from the test field
+validation:
+  required:
+    - reported_split_sums_to_23_bits_and_vocabulary_is_product
+    - coordinates_raw_ratio_never_exceeds_ceiling
+    - geometry_encoded_ratio_exceeds_coordinates_raw_by_order_of_magnitude_at_car_patch_size
+    - car_style_gap_reproduced_under_stated_assumptions
+    - metadata_bits_reduce_geometry_encoded_ratio_monotonically
+    - toy_patch_error_below_scalar_1bit_and_2bit_on_both_channels
+    - toy_codebook_trained_off_test_field
+    - reported_numbers_recorded_not_checked
+    - no_trained_model_or_benchmark_claimed
+kill_criteria:
+  - arithmetic shows coordinates-raw compression above the (3+F)/3 ceiling
+  - the 2.2x versus 25.4x style gap cannot be reproduced under any stated patch-size and metadata assumptions
+  - toy patch scheme loses to scalar quantization at the bracketing bitrates on synthetic data
+  - output presents the car numbers or the 13+10 split as verified against the paper
+  - output presents the toy baseline error as Ariadne accuracy on real data
+  - output states a next-token prediction model for new simulations was demonstrated
+status: active
+claim_boundary: >
+  Finite token-budget arithmetic and a synthetic toy baseline
+  only; nothing here runs Ariadne, checks its benchmarks, or
+  registers a tokenizer, and paper numbers not read in the arXiv
+  abstract are recorded as reported_not_checked.
+notes:
+  - 'Source is the Daniel Vikulov LinkedIn post of 2026-12-17 as relayed in the commissioning note; full verdicts in docs/ariadne-claimcheck.md.'
+  - 'The abstract was read directly and supports the 23-bit token, density-refined patches, SDF geometry, 22 training datasets, 9/11 and 26/29 comparisons and the 20x-8000x INR encoding-speed range; the 13+10 split and the car numbers were not in the abstract text and stay reported_not_checked.'
+  - 'Unlike riemann-0001 (records about a machine check too large to re-run) and hadwiger-0001 (finite geometry on named bodies), this packet audits accounting: the same tokens give 2.2x or 25x depending on where the coordinates sit, and the audit makes that dependence a formula instead of a headline.'
+  - 'The toy baseline exercises 64 pattern entries (6 bits) of the reported 13-bit pattern budget, on a regular grid where coordinates are implicit; its errors are a floor-setting sanity check for patch coding on smooth data, not a measurement of the trained model.'
+  - 'Implementation in src/gaugegap/ariadne_check.py; evidence in evidence/ariadne-0001.audit.json.'

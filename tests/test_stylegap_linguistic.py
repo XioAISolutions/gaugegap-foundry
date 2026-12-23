@@ -62,6 +62,19 @@ def test_log_odds_direction():
     assert any(w in human_terms for w in ("ok", "honestly", "sucks", "angry", "sad"))
 
 
+def test_log_odds_ties_do_not_depend_on_hash_order():
+    """Same input, same terms: tied words come back in alphabetical order.
+
+    They used to come back in set order, so the list changed with the hash seed
+    and the test above failed on about one run in twenty.
+    """
+    res = ngram_log_odds(HUMAN, AI, n=1, top_k=1000)
+    assert res["toward_b"] == sorted(res["toward_b"], key=lambda kv: (-kv[1], kv[0]))
+    assert res["toward_a"] == sorted(res["toward_a"], key=lambda kv: (kv[1], kv[0]))
+    scores = [score for _, score in res["toward_b"]]
+    assert len(set(scores)) < len(scores), "the corpus no longer has ties to test"
+
+
 def test_screening_determinism_and_separation():
     a = screening_protocol(HUMAN, AI, seed=7)
     b = screening_protocol(HUMAN, AI, seed=7)

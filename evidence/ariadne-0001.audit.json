@@ -1,0 +1,312 @@
+{
+  "schema": "gaugegap.ariadne_check_audit.v1",
+  "source": "LinkedIn post by Daniel Vikulov, 2026-12-17, as relayed in the commissioning note; arXiv:2612.19893v1 abstract read 2026-12-18",
+  "checked_at": "2026-12-23",
+  "paper": {
+    "arxiv": "2612.19893",
+    "title": "Ariadne: Discrete Tokenization for the Physical Sciences on Arbitrary Domains",
+    "authors": [
+      "Levi Lingsch",
+      "Sepehr Mousavi",
+      "Laura De Lorenzis",
+      "Siddhartha Mishra"
+    ],
+    "version_observed": "v1, submitted 2026-12-12",
+    "pages_as_listed": 78,
+    "abstract_claims_read_directly": [
+      "patches refined according to point density, each patch represented by a 23-bit token",
+      "tokens decoded as neural fields, queryable anywhere within the support of the patch",
+      "surface geometries represented as the zero level set of a signed distance function",
+      "one model trained jointly on 22 datasets (2D fields, 3D fields, surface fields, 3 geometric shape datasets)",
+      "more accurate than CNN tokenizers on 9 of 11 regular-grid datasets and than transformer tokenizers on 29 PDE datasets on 26 of them",
+      "competitive alternative to implicit neural representations at similar accuracy, encoding 20x to 8,000x faster, into one shared vocabulary",
+      "geometry reconstruction more accurate than classical codecs and learned approaches at identical bit rates"
+    ],
+    "reported_not_checked": {
+      "token_split": "13 bits local pattern + 10 bits amplitude, as summarized in the LinkedIn post; the abstract states 23 bits total and does not give the split",
+      "car_example": "4 simulated cars, pressure plus wall shear stress: 2.2x compression with raw 32-bit coordinates kept, 25.4x including metadata when geometry is encoded too, 4.34 percent relative L1 error, as summarized in the LinkedIn post; none of these numbers appears in the abstract text read here",
+      "code_and_weights": "listed as public in the submission comments; not downloaded or run in this packet",
+      "next_token_prediction": "the abstract frames tokens as representations for downstream learning and storage; a trained next-token model predicting new simulations is not among the abstract's stated results"
+    },
+    "provenance": "arXiv abstract page for 2612.19893v1 read 2026-12-18; LinkedIn post by Daniel Vikulov, 2026-12-17, as relayed in the commissioning note; full PDF text was not retrieved in this sandbox"
+  },
+  "claim_boundary": "Finite token-budget arithmetic and a synthetic toy baseline only; nothing here runs Ariadne, checks its benchmarks, or registers a tokenizer, and paper numbers not read in the arXiv abstract are recorded as reported_not_checked.",
+  "token_budget": {
+    "token_bits": 23,
+    "pattern_bits_reported": 13,
+    "amplitude_bits_reported": 10,
+    "split_sums_to_token_bits": true,
+    "pattern_vocabulary": 8192,
+    "amplitude_levels": 1024,
+    "joint_vocabulary": 8388608,
+    "joint_vocabulary_equals_product": true
+  },
+  "coordinate_accounting": {
+    "coordinate_share_of_raw_bytes_fields_1": 0.75,
+    "coordinate_share_of_raw_bytes_fields_2": 0.6,
+    "coordinate_share_of_raw_bytes_fields_4": 0.4286,
+    "ceiling_fields_1": 1.3333,
+    "ceiling_fields_2": 1.6667,
+    "ceiling_fields_4": 2.3333,
+    "reading": "with coordinates kept raw, compression is capped at (3+F)/3 however large patches grow; every headline ratio above that cap is a statement about geometry being inside the token budget"
+  },
+  "ratio_table": [
+    {
+      "fields_per_point": 1,
+      "coord_dim": 3,
+      "points_per_patch": 4,
+      "raw_bits_per_patch": 512,
+      "ratio_coordinates_raw": 1.258,
+      "ratio_geometry_encoded_no_metadata": 22.2609,
+      "ratio_geometry_encoded_64bit_metadata": 5.8851
+    },
+    {
+      "fields_per_point": 1,
+      "coord_dim": 3,
+      "points_per_patch": 8,
+      "raw_bits_per_patch": 1024,
+      "ratio_coordinates_raw": 1.2946,
+      "ratio_geometry_encoded_no_metadata": 44.5217,
+      "ratio_geometry_encoded_64bit_metadata": 11.7701
+    },
+    {
+      "fields_per_point": 1,
+      "coord_dim": 3,
+      "points_per_patch": 16,
+      "raw_bits_per_patch": 2048,
+      "ratio_coordinates_raw": 1.3137,
+      "ratio_geometry_encoded_no_metadata": 89.0435,
+      "ratio_geometry_encoded_64bit_metadata": 23.5402
+    },
+    {
+      "fields_per_point": 1,
+      "coord_dim": 3,
+      "points_per_patch": 32,
+      "raw_bits_per_patch": 4096,
+      "ratio_coordinates_raw": 1.3234,
+      "ratio_geometry_encoded_no_metadata": 178.087,
+      "ratio_geometry_encoded_64bit_metadata": 47.0805
+    },
+    {
+      "fields_per_point": 1,
+      "coord_dim": 3,
+      "points_per_patch": 64,
+      "raw_bits_per_patch": 8192,
+      "ratio_coordinates_raw": 1.3284,
+      "ratio_geometry_encoded_no_metadata": 356.1739,
+      "ratio_geometry_encoded_64bit_metadata": 94.1609
+    },
+    {
+      "fields_per_point": 1,
+      "coord_dim": 3,
+      "points_per_patch": 128,
+      "raw_bits_per_patch": 16384,
+      "ratio_coordinates_raw": 1.3308,
+      "ratio_geometry_encoded_no_metadata": 712.3478,
+      "ratio_geometry_encoded_64bit_metadata": 188.3218
+    },
+    {
+      "fields_per_point": 2,
+      "coord_dim": 3,
+      "points_per_patch": 4,
+      "raw_bits_per_patch": 640,
+      "ratio_coordinates_raw": 1.4884,
+      "ratio_geometry_encoded_no_metadata": 13.913,
+      "ratio_geometry_encoded_64bit_metadata": 5.8182
+    },
+    {
+      "fields_per_point": 2,
+      "coord_dim": 3,
+      "points_per_patch": 8,
+      "raw_bits_per_patch": 1280,
+      "ratio_coordinates_raw": 1.5725,
+      "ratio_geometry_encoded_no_metadata": 27.8261,
+      "ratio_geometry_encoded_64bit_metadata": 11.6364
+    },
+    {
+      "fields_per_point": 2,
+      "coord_dim": 3,
+      "points_per_patch": 16,
+      "raw_bits_per_patch": 2560,
+      "ratio_coordinates_raw": 1.6182,
+      "ratio_geometry_encoded_no_metadata": 55.6522,
+      "ratio_geometry_encoded_64bit_metadata": 23.2727
+    },
+    {
+      "fields_per_point": 2,
+      "coord_dim": 3,
+      "points_per_patch": 32,
+      "raw_bits_per_patch": 5120,
+      "ratio_coordinates_raw": 1.6421,
+      "ratio_geometry_encoded_no_metadata": 111.3043,
+      "ratio_geometry_encoded_64bit_metadata": 46.5455
+    },
+    {
+      "fields_per_point": 2,
+      "coord_dim": 3,
+      "points_per_patch": 64,
+      "raw_bits_per_patch": 10240,
+      "ratio_coordinates_raw": 1.6543,
+      "ratio_geometry_encoded_no_metadata": 222.6087,
+      "ratio_geometry_encoded_64bit_metadata": 93.0909
+    },
+    {
+      "fields_per_point": 2,
+      "coord_dim": 3,
+      "points_per_patch": 128,
+      "raw_bits_per_patch": 20480,
+      "ratio_coordinates_raw": 1.6605,
+      "ratio_geometry_encoded_no_metadata": 445.2174,
+      "ratio_geometry_encoded_64bit_metadata": 186.1818
+    },
+    {
+      "fields_per_point": 4,
+      "coord_dim": 3,
+      "points_per_patch": 4,
+      "raw_bits_per_patch": 896,
+      "ratio_coordinates_raw": 1.8824,
+      "ratio_geometry_encoded_no_metadata": 9.7391,
+      "ratio_geometry_encoded_64bit_metadata": 5.7436
+    },
+    {
+      "fields_per_point": 4,
+      "coord_dim": 3,
+      "points_per_patch": 8,
+      "raw_bits_per_patch": 1792,
+      "ratio_coordinates_raw": 2.0837,
+      "ratio_geometry_encoded_no_metadata": 19.4783,
+      "ratio_geometry_encoded_64bit_metadata": 11.4872
+    },
+    {
+      "fields_per_point": 4,
+      "coord_dim": 3,
+      "points_per_patch": 16,
+      "raw_bits_per_patch": 3584,
+      "ratio_coordinates_raw": 2.2015,
+      "ratio_geometry_encoded_no_metadata": 38.9565,
+      "ratio_geometry_encoded_64bit_metadata": 22.9744
+    },
+    {
+      "fields_per_point": 4,
+      "coord_dim": 3,
+      "points_per_patch": 32,
+      "raw_bits_per_patch": 7168,
+      "ratio_coordinates_raw": 2.2655,
+      "ratio_geometry_encoded_no_metadata": 77.913,
+      "ratio_geometry_encoded_64bit_metadata": 45.9487
+    },
+    {
+      "fields_per_point": 4,
+      "coord_dim": 3,
+      "points_per_patch": 64,
+      "raw_bits_per_patch": 14336,
+      "ratio_coordinates_raw": 2.2989,
+      "ratio_geometry_encoded_no_metadata": 155.8261,
+      "ratio_geometry_encoded_64bit_metadata": 91.8974
+    },
+    {
+      "fields_per_point": 4,
+      "coord_dim": 3,
+      "points_per_patch": 128,
+      "raw_bits_per_patch": 28672,
+      "ratio_coordinates_raw": 2.316,
+      "ratio_geometry_encoded_no_metadata": 311.6522,
+      "ratio_geometry_encoded_64bit_metadata": 183.7949
+    }
+  ],
+  "car_style_scenario": {
+    "assumptions": {
+      "fields_per_point": 4,
+      "fields_note": "pressure + 3-component wall shear stress",
+      "coord_dim": 3,
+      "tokens_per_patch": 4,
+      "token_bits_each": 23
+    },
+    "reported_ratios_status": "reported_not_checked",
+    "points_per_patch_at_2p2x_coordinates_raw": 15.813,
+    "ratio_coordinates_raw_at_16_points": 2.2015,
+    "ratio_geometry_encoded_at_16_points_no_metadata": 38.9565,
+    "implied_metadata_bits_per_patch_at_25p4x": 47.45,
+    "if_geometry_takes_one_token_per_patch": {
+      "ratio_geometry_encoded_at_16_points_no_metadata": 31.1652,
+      "implied_metadata_bits_per_patch_at_25p4x": 24.45
+    },
+    "reading": "the two reported ratios are arithmetically consistent with roughly 16 points per patch and roughly 47 bits per patch beyond the four field tokens in the geometry-encoded mode; those 47 bits have to cover the geometry as well as the metadata, so if geometry takes one 23-bit token per patch about 24 are left for metadata; the gap between 25.4x and the 39x of field tokens alone is geometry plus metadata, and the gap between 2.2x and 25.4x is the raw coordinates"
+  },
+  "synthetic_baseline": {
+    "setup": {
+      "grid": 64,
+      "patch": 4,
+      "points_per_patch": 16,
+      "patches_per_channel": 256,
+      "channels": [
+        "smooth_field",
+        "sdf_geometry"
+      ],
+      "codebook_size_used": 64,
+      "pattern_bits_exercised": 6,
+      "pattern_bits_budget_reported": 13,
+      "amplitude_bits": 10,
+      "training": "Lloyd clustering on normalized patterns pooled from a 16-field synthetic ensemble with parameters disjoint from the test field; codebook itself is shared side information and is not charged to the per-sample bitrate, exactly as a trained tokenizer's weights are not",
+      "coordinates": "regular grid, coordinates implicit in the index; geometry enters only as the SDF channel, unlike a point cloud where coordinates are stored per point"
+    },
+    "bitrate": {
+      "total_token_bits": 11776,
+      "amplitude_range_bits": 128,
+      "total_bits": 11904,
+      "bits_per_point_all_channels": 2.90625,
+      "bits_per_point_per_channel": 1.453125,
+      "compression_vs_float32_fields_only": 22.02,
+      "compression_vs_float32_fields_plus_2d_coords": 44.04,
+      "scalar_bracket_note": "patch bitrate is 1.453125 bits per point per channel, its amplitude range included; scalar quantization stores the same two range values, so its brackets are 1.015625 and 2.015625; scalar errors at both brackets are reported"
+    },
+    "channels": {
+      "smooth_field": {
+        "relative_l1_patch_token": 0.048132,
+        "relative_l1_scalar_1bit": 0.582259,
+        "relative_l1_scalar_2bit": 0.280614,
+        "relative_l1_scalar_4bit": 0.073732
+      },
+      "sdf_geometry": {
+        "relative_l1_patch_token": 0.026333,
+        "relative_l1_scalar_1bit": 0.500907,
+        "relative_l1_scalar_2bit": 0.261708,
+        "relative_l1_scalar_4bit": 0.065505
+      }
+    },
+    "reading": "the toy patch scheme beats scalar quantization at both bracketing bitrates on both channels in this synthetic test, which is the expected direction for any patch codebook on smooth data and is not evidence about Ariadne's accuracy; the SDF channel comes out easier here, not harder, because a distance field is locally near-linear so its normalized patterns repeat across patches, which need not hold for a car surface with sharp features"
+  },
+  "not_checked": [
+    "Ariadne code and weights (not downloaded or run)",
+    "all paper benchmark tables (9/11, 26/29, INR speed, geometry bit-rate comparisons) beyond the abstract's own statements",
+    "car example numbers and the 13+10 token split (reported_not_checked; not in the abstract text)",
+    "any downstream next-token prediction model"
+  ],
+  "kill_criteria": [
+    {
+      "criterion": "split_sums_to_23_bits",
+      "passed": true
+    },
+    {
+      "criterion": "coordinates_raw_ceiling_below_geometry_mode",
+      "passed": true
+    },
+    {
+      "criterion": "car_style_gap_reproduced_arithmetically",
+      "passed": true
+    },
+    {
+      "criterion": "toy_patch_beats_scalar_brackets",
+      "passed": true
+    },
+    {
+      "criterion": "reported_numbers_marked_not_checked",
+      "passed": true
+    },
+    {
+      "criterion": "no_trained_model_claimed",
+      "passed": true
+    }
+  ],
+  "passed": true
+}
