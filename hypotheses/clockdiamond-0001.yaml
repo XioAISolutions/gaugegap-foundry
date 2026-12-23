@@ -1,0 +1,49 @@
+id: clockdiamond-0001
+track: Geometry Forge
+model: finite_clock_diamond_and_tesseract_projection
+scope: finite coordinate reconstruction of a drawn clock-diamond figure (12 hour points, rotated-square diamond, square frame) stacked under a tesseract projection with toroidal loops
+claim: >
+  The clock points alone are invariant under 30-degree rotation, but the
+  combined figure (clock + diamond + square frame) is invariant only under
+  90-degree rotation, so the drawing's symmetry breaks from 12-fold (D12)
+  to 4-fold (D4); its chord web has exactly C(12,4) = 495 crossing pairs,
+  with the 6 diameters concurrent at the centre collapsing 15 of those
+  pairs onto a single point.
+prediction:
+  observable: symmetry_and_chord_audit
+  expected_shape:
+    clock_residual_30deg: below_1e-9
+    clock_residual_90deg: below_1e-9
+    combined_residual_90deg: below_1e-9
+    combined_residual_30deg: above_0.1
+    chord_crossing_pairs: 495
+    centre_crossing_pairs: 15
+    distinct_interior_intersection_points: 301
+    tesseract_vertices: 16
+    tesseract_edges: 32
+controls:
+  radius: 1.0
+  hour_points: 12
+  spacing_degrees: 30
+  diamond_vertices_at: [12, 3, 6, 9]
+validation:
+  required:
+    - clock_symmetry_residuals_vanish_at_30_and_90_degrees
+    - combined_residual_vanishes_at_90_but_not_30_degrees
+    - chord_crossing_pairs_match_binomial_12_choose_4
+    - centre_concurrency_counted_not_assumed
+    - tesseract_vertex_and_edge_counts_match_4_cube
+    - projected_tesseract_points_all_distinct
+kill_criteria:
+  - combined figure is reported as 12-fold symmetric
+  - distinct intersection count is asserted from C(12,4) without the centre-concurrency correction
+  - output calls the figure a quantum clock, a time mechanism, or evidence for the source caption's metaphysical claims
+status: active
+claim_boundary: >
+  Finite geometry of a drawn figure only; not a quantum clock, not a
+  theory of time, and not evidence for the Emerald Tablets or any
+  metaphysical claim in the source caption.
+notes:
+  - 'Source figure is Instagram carousel Dfa0yx2jUUl, slide 6 (Robert Edward Grant). The slide itself contains no words or equations, only the clock numerals 12-11; the Master of Time / quantum clock framing is the post caption, not the drawing.'
+  - 'Implementation in src/gaugegap/clock_diamond.py; evidence in evidence/clockdiamond-0001.audit.json.'
+  - 'Distinct interior chord-intersection points number 301, far below the naive 495: the regular 12-gon chord arrangement has many concurrencies beyond the centre, all found by coordinate clustering in the audit.'

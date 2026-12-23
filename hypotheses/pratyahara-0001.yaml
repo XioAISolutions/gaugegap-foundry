@@ -1,0 +1,45 @@
+id: pratyahara-0001
+track: Formal Language Forge
+model: finite_pratyahara_interval_expansion
+scope: the 14 Maheshvara (Shiva) Sutras as an ordered 43-token phoneme list, with pratyahara interval expansion under Ashtadhyayi 1.1.71
+claim: >
+  A pratyahara code (start phoneme + closing marker) expands deterministically
+  and losslessly to the interval of the ordered sutra list it names, giving a
+  measurable lossless compression for phoneme classes (haL: 33 unique
+  consonants in 2 symbols, 97.4% glyph saving; aL: 42 unique phonemes, 97.7%);
+  and the code aṆ is genuinely ambiguous, because the marker Ṇ closes two
+  sutras, so a correct implementation must raise rather than guess.
+prediction:
+  observable: pratyahara_expansion_and_compression_audit
+  expected_shape:
+    flat_tokens: 43
+    flat_unique: 42
+    aC_unique: 9
+    haL_unique: 33
+    aL_unique: 42
+    aN_without_occurrence: raises_AmbiguousPratyahara
+controls:
+  sutras: 14
+  markers_are_never_output: true
+  learned_components: none_no_corpus_no_merge_table
+validation:
+  required:
+    - registered_expansions_match_exact_phoneme_lists
+    - duplicate_ha_collapsed_only_in_unique_expansion
+    - marker_sensitivity_jhaS_retroflex_vs_jhaS_palatal_distinguished
+    - aN_ambiguity_raises_without_occurrence
+    - compression_metrics_recomputed_from_the_list_not_hardcoded
+kill_criteria:
+  - pratyahara is described as a hash function, a binary system, or an LLM tokenizer
+  - the aṆ ambiguity is silently resolved
+  - output implies this scheme is used in ChatGPT or any modern tokenizer
+  - output implies Sanskrit is thereby a programming or AGI language
+status: active
+claim_boundary: >
+  Finite formal benchmark of the pratyahara abbreviation device only; not
+  a hash function, not a binary system, not an LLM tokenizer, and not
+  evidence for Sanskrit as a programming or AGI language.
+notes:
+  - Registered in response to the "Damru Protocol" reel claim check; full verdicts and sources in docs/damru-protocol-claimcheck.md.
+  - The binary-adjacent ancient Indian text is Pingala's Chandahshastra (metre enumeration), a different author and work; it is not registered here.
+  - 'Implementation in src/gaugegap/pratyahara.py; evidence in evidence/pratyahara-0001.audit.json.'
