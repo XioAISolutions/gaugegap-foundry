@@ -39,12 +39,16 @@ cited sources and the checks run here.
   one 23-bit token per field per patch, a 2.2x coordinates-raw
   ratio lands at about 15.8 points per patch. At 16 points per
   patch the geometry-encoded ratio with zero metadata would be
-  about 39x; the reported 25.4x implies about 47 bits of
-  per-patch metadata (patch location, scale, tree structure)
-  counted in the budget. So the 2.2x-to-25.4x jump is the
-  coordinates, and the 39x-to-25.4x difference is the metadata
-  accounting. Both numbers can be honest; neither means anything
-  without stating which side of that line it sits on.
+  about 39x; the reported 25.4x implies about 47 bits per patch
+  beyond the four field tokens. Those bits have to pay for the
+  geometry as well as the metadata (patch location, scale, tree
+  structure): if geometry takes one 23-bit token per patch, as
+  the SDF channel does in the toy baseline below, about 24 bits
+  are left for metadata, and the zero-metadata ratio is about 31x,
+  not 39x. So the 2.2x-to-25.4x jump is the coordinates, and the
+  39x-to-25.4x difference is geometry plus metadata. Both numbers
+  can be honest; neither means anything without stating which
+  side of that line it sits on.
 - Metadata sensitivity is steep at small patch sizes. At
   16 points per patch and F=4, geometry-encoded compression
   falls from about 39x at zero metadata bits to about 23x at
@@ -56,9 +60,9 @@ cited sources and the checks run here.
   patches, 64-entry pattern codebook clustered from a separate
   synthetic ensemble, 10-bit amplitude) reconstructs a smooth
   field at 4.8 percent relative L1 and an SDF channel at
-  2.6 percent, at 1.4375 bits per point per channel, against
-  28.1 and 26.2 percent for scalar quantization at 2 bits per
-  point. That is the expected direction for any patch codebook
+  2.6 percent, at 1.453 bits per point per channel with each
+  channel's amplitude range charged, against 28.1 and 26.2 percent
+  for scalar quantization at 2 bits per point plus the same range. That is the expected direction for any patch codebook
   on smooth data. It exercises 6 of the reported 13 pattern
   bits, on a grid where coordinates are implicit, and it says
   nothing about Ariadne's accuracy on solver data — it exists
@@ -110,7 +114,7 @@ Expected results, as recorded in
 `evidence/ariadne-0001.audit.json`: coordinates-raw ceilings
 1.33x / 1.67x / 2.33x at 1 / 2 / 4 fields; car-style scenario
 2.2x at about 15.8 points per patch with about 47 implied
-metadata bits at 25.4x; toy patch relative L1 about 0.048
+bits beyond the field tokens at 25.4x; toy patch relative L1 about 0.048
 (smooth field) and 0.026 (SDF) against scalar 2-bit errors
 above 0.25 on both channels.
 

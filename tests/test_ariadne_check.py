@@ -128,6 +128,17 @@ def test_car_style_scenario_consistency():
     assert car["reported_ratios_status"] == "reported_not_checked"
 
 
+def test_car_style_scenario_states_the_geometry_token():
+    """The implied remainder has to pay for geometry before metadata."""
+    car = car_style_scenario()
+    with_token = car["if_geometry_takes_one_token_per_patch"]
+    assert abs(with_token["ratio_geometry_encoded_at_16_points_no_metadata"]
+               - 3584 / (5 * 23)) < 1e-3
+    assert abs(car["implied_metadata_bits_per_patch_at_25p4x"]
+               - with_token["implied_metadata_bits_per_patch_at_25p4x"]
+               - 23) < 0.02
+
+
 def test_fewer_fields_lower_ceiling():
     # One field against 3 coordinates: fields are a quarter of
     # the bytes, so tokenizing them alone caps at 1.33x.
@@ -206,10 +217,16 @@ def test_toy_patch_beats_scalar_brackets():
 
 def test_toy_bitrate_arithmetic():
     bitrate = AUDIT["synthetic_baseline"]["bitrate"]
+    # 256 patches of 23 bits plus two float32 range values, per channel.
+    per_channel = 256 * 23 + 2 * 32
     assert bitrate["total_token_bits"] == 256 * 2 * 23
+    assert bitrate["total_bits"] == 2 * per_channel == 11904
     assert abs(bitrate["bits_per_point_per_channel"]
-               - 23 / 16) < 1e-9
-    assert 1.0 < bitrate["bits_per_point_per_channel"] < 2.0
+               - per_channel / 4096) < 1e-9
+    assert bitrate["compression_vs_float32_fields_only"] == round(
+        2 * 4096 * 32 / 11904, 2)
+    # Scalar quantization needs the same range, so the bracket shifts with it.
+    assert 1.0 < bitrate["bits_per_point_per_channel"] - 64 / 4096 < 2.0
 
 
 def test_audit_passed_and_kill_criteria():
@@ -240,8 +257,8 @@ def test_evidence_file_matches_fresh_run():
     assert evidence["token_budget"] == AUDIT["token_budget"]
     assert evidence["car_style_scenario"] == \
         AUDIT["car_style_scenario"]
-    assert evidence["synthetic_baseline"]["channels"] == \
-        AUDIT["synthetic_baseline"]["channels"]
+    assert evidence["synthetic_baseline"] == \
+        AUDIT["synthetic_baseline"]
 
 
 def test_claim_boundary_scan_zero_matches():

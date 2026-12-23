@@ -1,7 +1,7 @@
 {
   "schema": "gaugegap.ariadne_check_audit.v1",
   "source": "LinkedIn post by Daniel Vikulov, 2026-12-17, as relayed in the commissioning note; arXiv:2612.19893v1 abstract read 2026-12-18",
-  "checked_at": "2026-12-18",
+  "checked_at": "2026-12-23",
   "paper": {
     "arxiv": "2612.19893",
     "title": "Ariadne: Discrete Tokenization for the Physical Sciences on Arbitrary Domains",
@@ -227,7 +227,11 @@
     "ratio_coordinates_raw_at_16_points": 2.2015,
     "ratio_geometry_encoded_at_16_points_no_metadata": 38.9565,
     "implied_metadata_bits_per_patch_at_25p4x": 47.45,
-    "reading": "the two reported ratios are arithmetically consistent with roughly 16 points per patch and roughly 47 bits of per-patch metadata counted in the geometry-encoded mode; with zero metadata the same patch size would give about 39x, so the gap between 25.4x and 39x is exactly the metadata accounting, and the gap between 2.2x and 25.4x is exactly the coordinates"
+    "if_geometry_takes_one_token_per_patch": {
+      "ratio_geometry_encoded_at_16_points_no_metadata": 31.1652,
+      "implied_metadata_bits_per_patch_at_25p4x": 24.45
+    },
+    "reading": "the two reported ratios are arithmetically consistent with roughly 16 points per patch and roughly 47 bits per patch beyond the four field tokens in the geometry-encoded mode; those 47 bits have to cover the geometry as well as the metadata, so if geometry takes one 23-bit token per patch about 24 are left for metadata; the gap between 25.4x and the 39x of field tokens alone is geometry plus metadata, and the gap between 2.2x and 25.4x is the raw coordinates"
   },
   "synthetic_baseline": {
     "setup": {
@@ -248,11 +252,13 @@
     },
     "bitrate": {
       "total_token_bits": 11776,
-      "bits_per_point_all_channels": 2.875,
-      "bits_per_point_per_channel": 1.4375,
-      "compression_vs_float32_fields_only": 22.26,
-      "compression_vs_float32_fields_plus_2d_coords": 44.52,
-      "scalar_bracket_note": "token bitrate is 1.4375 bits per point per channel, between scalar 1-bit and 2-bit; scalar errors at both brackets are reported"
+      "amplitude_range_bits": 128,
+      "total_bits": 11904,
+      "bits_per_point_all_channels": 2.90625,
+      "bits_per_point_per_channel": 1.453125,
+      "compression_vs_float32_fields_only": 22.02,
+      "compression_vs_float32_fields_plus_2d_coords": 44.04,
+      "scalar_bracket_note": "patch bitrate is 1.453125 bits per point per channel, its amplitude range included; scalar quantization stores the same two range values, so its brackets are 1.015625 and 2.015625; scalar errors at both brackets are reported"
     },
     "channels": {
       "smooth_field": {

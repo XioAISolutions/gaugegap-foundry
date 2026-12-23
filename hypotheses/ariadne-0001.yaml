@@ -12,8 +12,9 @@ claim: >
   stated car-style assumptions (pressure plus 3-component wall
   shear stress), a 2.2x coordinates-raw ratio and a 25.4x
   geometry-encoded ratio are arithmetically consistent at about
-  16 points per patch with about 47 bits of per-patch metadata
-  counted. A naive synthetic patch scheme at the same 23-bit
+  16 points per patch with about 47 bits per patch beyond the
+  field tokens, for geometry and metadata together. A naive
+  synthetic patch scheme at the same 23-bit
   budget reconstructs a smooth field and an SDF channel at lower
   relative L1 error than scalar quantization at bracketing
   bitrates. This claim is about finite auditability only.
@@ -30,7 +31,7 @@ prediction:
     coordinates_raw_ceiling_fields_4: 2.3333
     car_style_points_per_patch_at_2p2x: 15.813
     car_style_implied_metadata_bits_at_25p4x: 47.45
-    toy_bits_per_point_per_channel: 1.4375
+    toy_bits_per_point_per_channel: 1.453125
     toy_smooth_field_relative_l1_about: 0.048
     toy_sdf_relative_l1_about: 0.026
     toy_scalar_2bit_relative_l1_above: 0.25

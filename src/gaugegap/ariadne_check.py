@@ -173,6 +173,9 @@ def encoded_bits_per_patch(points_per_patch: int, fields: int,
     by the tokens; only per-patch metadata (patch location, scale,
     tree structure) is added, as an explicit parameter because
     headline ratios live or die on whether it is counted.
+    ``fields`` counts tokens per patch, so a scheme that spends a
+    token on geometry must pass it in metadata_bits or the ratio
+    comes out too high; see car_style_scenario.
     """
     tokens = fields * TOKEN_BITS
     if mode == "coordinates_raw":
@@ -251,6 +254,10 @@ def car_style_scenario() -> dict:
     raw = points * FLOAT32_BITS * (coord_dim + fields)
     implied_encoded_geo = raw / target_geo_mode
     implied_metadata = implied_encoded_geo - fields * TOKEN_BITS
+    # The four field tokens carry no shape. If geometry costs one more
+    # token per patch, as the SDF channel does in synthetic_baseline,
+    # it comes out of that remainder before any metadata does.
+    after_geometry_token = implied_metadata - TOKEN_BITS
     return {
         "assumptions": {
             "fields_per_point": fields,
@@ -269,14 +276,23 @@ def car_style_scenario() -> dict:
                               "geometry_encoded"), 4),
         "implied_metadata_bits_per_patch_at_25p4x": round(
             implied_metadata, 2),
+        "if_geometry_takes_one_token_per_patch": {
+            "ratio_geometry_encoded_at_16_points_no_metadata": round(
+                compression_ratio(16, fields, coord_dim,
+                                  "geometry_encoded", TOKEN_BITS), 4),
+            "implied_metadata_bits_per_patch_at_25p4x": round(
+                after_geometry_token, 2),
+        },
         "reading": (
             "the two reported ratios are arithmetically consistent "
             "with roughly 16 points per patch and roughly 47 bits "
-            "of per-patch metadata counted in the geometry-encoded "
-            "mode; with zero metadata the same patch size would "
-            "give about 39x, so the gap between 25.4x and 39x is "
-            "exactly the metadata accounting, and the gap between "
-            "2.2x and 25.4x is exactly the coordinates"
+            "per patch beyond the four field tokens in the "
+            "geometry-encoded mode; those 47 bits have to cover the "
+            "geometry as well as the metadata, so if geometry takes "
+            "one 23-bit token per patch about 24 are left for "
+            "metadata; the gap between 25.4x and the 39x of field "
+            "tokens alone is geometry plus metadata, and the gap "
+            "between 2.2x and 25.4x is the raw coordinates"
         ),
     }
 
@@ -452,8 +468,8 @@ def synthetic_baseline() -> dict:
 
     patches_per_channel = (GRID // PATCH) ** 2
     points_per_patch = PATCH * PATCH
-    # Amplitude range per channel from the test channel itself;
-    # two float32 metadata values per channel, counted below.
+    # Amplitude range per channel from the test channel itself: two
+    # float32 values the decoder needs, charged to the bitrate below.
     results = {}
     for name, chan in channels.items():
         patches = extract_patches(chan)
@@ -472,7 +488,11 @@ def synthetic_baseline() -> dict:
         }
 
     total_token_bits = patches_per_channel * len(channels) * TOKEN_BITS
+    range_bits = 2 * FLOAT32_BITS
+    total_bits = total_token_bits + len(channels) * range_bits
     total_points = GRID * GRID
+    bits_per_point = total_bits / (total_points * len(channels))
+    range_per_point = range_bits / total_points
     raw_field_bits = total_points * len(channels) * FLOAT32_BITS
     raw_with_coords_bits = total_points * (
         len(channels) + 2) * FLOAT32_BITS
@@ -503,18 +523,22 @@ def synthetic_baseline() -> dict:
         },
         "bitrate": {
             "total_token_bits": total_token_bits,
+            "amplitude_range_bits": len(channels) * range_bits,
+            "total_bits": total_bits,
             "bits_per_point_all_channels": round(
-                total_token_bits / total_points, 4),
-            "bits_per_point_per_channel": round(
-                TOKEN_BITS / points_per_patch, 4),
+                total_bits / total_points, 6),
+            "bits_per_point_per_channel": round(bits_per_point, 6),
             "compression_vs_float32_fields_only": round(
-                raw_field_bits / total_token_bits, 2),
+                raw_field_bits / total_bits, 2),
             "compression_vs_float32_fields_plus_2d_coords": round(
-                raw_with_coords_bits / total_token_bits, 2),
+                raw_with_coords_bits / total_bits, 2),
             "scalar_bracket_note": (
-                "token bitrate is 1.4375 bits per point per "
-                "channel, between scalar 1-bit and 2-bit; scalar "
-                "errors at both brackets are reported"
+                f"patch bitrate is {bits_per_point:.6f} bits per "
+                "point per channel, its amplitude range included; "
+                "scalar quantization stores the same two range "
+                f"values, so its brackets are {1 + range_per_point:.6f} "
+                f"and {2 + range_per_point:.6f}; scalar errors at "
+                "both brackets are reported"
             ),
         },
         "channels": results,
