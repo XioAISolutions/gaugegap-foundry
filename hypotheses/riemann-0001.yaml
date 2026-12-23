@@ -1,0 +1,70 @@
+id: riemann-0001
+track: Lean Forge
+model: lean_formalisation_verification_record
+scope: checkability of the published Lean formalisation of the Riemann Hypothesis and the Generalised Riemann Hypothesis for Dirichlet L-functions (Alpoge, working with Claude, released 2026-11-20; compact rewrite by Sernau, 2026-11-25) -- the statement, the axiom record and the machine-check reports only
+claim: >
+  The compact formalisation (lsernau/grh-lean, grh-compact) is checkable
+  by an independent party without trusting the authors: its first theorem
+  is stated as Mathlib's RiemannHypothesis, its five theorems each depend
+  only on Lean's three standard axioms (propext, Classical.choice,
+  Quot.sound), its 794 modules compile and replay through the kernel with
+  zero failures in the independent check of 2026-11-26, and the comparator
+  accepts the five theorems against the challenge statements under six
+  independent kernels. This claim is about checkability only.
+prediction:
+  observable: lean_verification_record_audit
+  expected_shape:
+    statement_identifier: RiemannHypothesis
+    theorems: 5
+    axioms_per_theorem: [propext, Classical.choice, Quot.sound]
+    compact_modules_total: 794
+    compact_replay_ok: 794
+    compact_replay_bad: 0
+    comparator_kernels_accepting: 6
+    compact_lines_about: 76000
+    readable_lines_about: 300000
+    original_lines_about: 17000000
+    original_files_about: 175187
+    lean_toolchain: leanprover/lean4:v4.35.0
+    mathlib_commit: 56a005855ea17e0b0958f73ec801ae140b0a1679
+    full_lean_compile_in_sandbox: not_run
+controls:
+  edition: grh-compact
+  compact_head_commit: 72fead102f663d5c7a407964a13dc0cf9d977207
+  original_mirror_source_commit: 9110120cdc195ee8d2fb08d2adac8b1747912d8f
+  independent_check: mrubinst/grh-lean-compact-check
+  independent_check_date: 2026-11-26
+  comparator_command: lake comparator --paranoid --inadvisably-no-sandbox
+  kernels: [lean_default, lean_paranoid, lean4lean, nanoda, con-leche, con-ron]
+validation:
+  required:
+    - axioms_parse_to_exactly_the_three_standard_axioms_for_all_five_theorems
+    - comparator_log_shows_all_six_kernels_accepting
+    - modules_replay_794_of_794_with_zero_bad
+    - statement_line_matches_mathlib_RiemannHypothesis_verbatim
+    - comparator_json_points_challenge_at_main_with_same_five_theorems
+    - sorry_present_only_in_Challenge_lean_by_design
+    - records_shape_valid_https_urls_and_40_hex_commit_shas
+    - full_lean_compile_recorded_not_run_when_lean_absent
+kill_criteria:
+  - the packet states the Clay Mathematics Institute award was granted
+  - the packet states a mathematician has read the argument through
+  - a record lists an axiom outside propext, Classical.choice, Quot.sound
+  - a clone check finds sorry outside Challenge.lean
+  - the statement identifier differs from Mathlib's RiemannHypothesis
+  - a live Lean run is claimed passed without the run on record
+  - output calls this a new argument, a re-derivation, or a settlement of any open question
+status: active
+claim_boundary: >
+  Verification packet for the checkability of a published Lean
+  formalisation only; it records machine-check reports and the commands
+  to repeat them, and it does not claim the Clay Mathematics Institute
+  award, human understanding of the argument, or anything beyond the
+  listed records.
+notes:
+  - 'Source reel is Instagram DgKv_pGlb3B (@connordavis.ai, 2026-11-25); full verdicts in docs/riemann-claimcheck.md.'
+  - 'Original counts (17 million lines, 175,187 files) are as reported in announcement coverage, not re-measured here; this packet downloads nothing at that scale.'
+  - 'The 250,000-page figure was a joke (Alpoge, 2026-11-23); the Clay Mathematics Institute status is active, not awarded; GRH scope here is Dirichlet L-functions only.'
+  - 'A non-peer-reviewed dissenting note (preprints.org 202611.2463) is recorded in the module, not hidden; it is contested, not resolved here.'
+  - 'GaugeGap formal/lean pins leanprover/lean4:v4.11.0 with Mathlib v4.11.0; this packet needs v4.35.0, a separate toolchain.'
+  - 'Implementation in src/gaugegap/riemann_check.py; evidence in evidence/riemann-0001.audit.json.'
