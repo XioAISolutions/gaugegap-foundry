@@ -1,0 +1,160 @@
+{
+  "schema": "gaugegap.jacobian_check_audit.v1",
+  "id": "jacobian-0001",
+  "checked_at": "2026-12-23",
+  "claim_boundary": "Exact rational check of one explicit polynomial map only; nothing here bears on the open two-dimensional Jacobian conjecture, re-runs the Lean or Isabelle/HOL formalizations, or verifies how the map was found.",
+  "source": {
+    "announcement": "Levent Alpoge, 2026-07-19/20 (posted evening of 19 July US time, 02:19 UTC 20 July)",
+    "credited": "Claude Fable 5 (Anthropic), as credited by Alpoge",
+    "question_by": "Akhil Mathew, as credited by Alpoge",
+    "tao_digestion": "Terence Tao, 2026-07-21",
+    "gallagher_family": "infinite family, 2026-07-20 (reported)",
+    "speyer_explanation": "tangent-sweep geometric explanation, 2026-07-23 (reported)",
+    "formalizations": "Lean 4 and Isabelle/HOL (AFP) formalizations reported; not re-run here",
+    "conjecture_origin": "Keller 1939; plane case stated by Kraus 1884 with a flawed argument; Smale problem 16 (1998 list)"
+  },
+  "map_degrees": [
+    7,
+    6,
+    4
+  ],
+  "map_term_counts": [
+    7,
+    6,
+    3
+  ],
+  "jacobian_determinant": {
+    "is_constant": true,
+    "value": "-2",
+    "nonconstant_terms": 0
+  },
+  "collision": {
+    "points": [
+      [
+        "0",
+        "0",
+        "-1/4"
+      ],
+      [
+        "1",
+        "-3/2",
+        "13/2"
+      ],
+      [
+        "-1",
+        "3/2",
+        "13/2"
+      ]
+    ],
+    "images": [
+      [
+        "-1/4",
+        "0",
+        "0"
+      ],
+      [
+        "-1/4",
+        "0",
+        "0"
+      ],
+      [
+        "-1/4",
+        "0",
+        "0"
+      ]
+    ],
+    "all_same_image": true,
+    "points_distinct": true
+  },
+  "normalized_map": {
+    "determinant_is_one": true,
+    "image": [
+      "1/8",
+      "0",
+      "0"
+    ],
+    "all_same_image": true
+  },
+  "identity_padding": {
+    "n=4": {
+      "determinant": "-2",
+      "determinant_is_constant": true,
+      "collision_preserved": true,
+      "image": [
+        "-1/4",
+        "0",
+        "0",
+        "7"
+      ]
+    },
+    "n=5": {
+      "determinant": "-2",
+      "determinant_is_constant": true,
+      "collision_preserved": true,
+      "image": [
+        "-1/4",
+        "0",
+        "0",
+        "7",
+        "7"
+      ]
+    }
+  },
+  "cubic_fiber": {
+    "identity_is_zero_polynomial": true,
+    "a_at_collision_target": "-4",
+    "cubic_at_collision_target": "-4 x^3 + 4 x = 0, roots x = 0, 1, -1",
+    "collision_x_coordinates": [
+      "0",
+      "1",
+      "-1"
+    ]
+  },
+  "random_rational_crosscheck": {
+    "trials": 200,
+    "all_minus_two": true
+  },
+  "tamper": {
+    "perturbation": "P -> P + xyz",
+    "determinant_still_constant": false,
+    "determinant_terms": 12
+  },
+  "not_checked": [
+    "how the map was found (discovery process, prompting, prior drafts): reported_not_checked",
+    "Lean 4 and Isabelle/HOL formalizations (reported, not re-run)",
+    "Gallagher family and Speyer tangent-sweep explanation beyond source summaries",
+    "full fiber classification / generic fiber degree 3 as a field-extension statement (cubic x-bound and explicit 3-point fiber checked here)",
+    "the two-dimensional Jacobian conjecture (open; nothing here bears on it)"
+  ],
+  "kill_criteria": [
+    {
+      "criterion": "determinant_identically_minus_two",
+      "passed": true
+    },
+    {
+      "criterion": "three_distinct_points_one_image",
+      "passed": true
+    },
+    {
+      "criterion": "normalized_determinant_one",
+      "passed": true
+    },
+    {
+      "criterion": "padding_preserves_determinant_and_collision",
+      "passed": true
+    },
+    {
+      "criterion": "cubic_fiber_identity_exact",
+      "passed": true
+    },
+    {
+      "criterion": "tamper_breaks_constancy",
+      "passed": true
+    },
+    {
+      "criterion": "random_rational_points_agree",
+      "passed": true
+    }
+  ],
+  "passed": true
+}
