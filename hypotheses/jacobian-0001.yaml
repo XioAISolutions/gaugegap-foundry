@@ -1,0 +1,67 @@
+id: jacobian-0001
+track: ClaimCheck Forge
+model: exact_rational_polynomial_arithmetic
+scope: finite exact check of the explicit three-variable polynomial map announced by Levent Alpoge on 2026-07-19/20 as a counterexample to the Jacobian conjecture in dimension 3 and up -- symbolic determinant, explicit collision, normalization, identity padding and a cubic fiber identity, all over Fraction with no floats in core claims; discovery process and formalizations recorded as reported, not re-run
+claim: >
+  The map P = (1+xy)^3 z + y^2 (1+xy)(4+3xy),
+  Q = y + 3x(1+xy)^2 z + 3xy^2 (4+3xy), R = 2x - 3x^2 y - x^3 z
+  has Jacobian determinant identically -2 (a nonzero constant, as
+  the conjecture's hypothesis requires) and sends three distinct
+  rational points (0,0,-1/4), (1,-3/2,13/2), (-1,3/2,13/2) to the
+  single image (-1/4,0,0), so it is not injective and has no
+  inverse. Scaling the first coordinate by -1/2 gives determinant
+  identically 1 with the same collision. Identity padding keeps
+  determinant -2 and the collision in dimensions 4 and 5, the
+  standard step to every dimension at least 3. This claim is
+  about exact checkability of this one map only.
+prediction:
+  observable: exact_determinant_and_collision_audit
+  expected_shape:
+    component_degrees: [7, 6, 4]
+    component_term_counts: [7, 6, 3]
+    jacobian_determinant: -2
+    normalized_determinant: 1
+    collision_points: 3
+    collision_image: [-1/4, 0, 0]
+    normalized_collision_image: [1/8, 0, 0]
+    padding_dimensions_checked: [4, 5]
+    cubic_at_collision_target: -4x^3 + 4x
+    formalizations_rerun: not_run
+    discovery_process_status: reported_not_checked
+controls:
+  announcement: Levent Alpoge, 2026-07-19/20, credited to Claude Fable 5, question by Akhil Mathew (as credited by Alpoge)
+  tao_digestion: Terence Tao, 2026-07-21
+  arithmetic: multivariate polynomials over Fraction, implemented in src/gaugegap/jacobian_check.py, pure stdlib
+  crosscheck: 200 seeded random rational points, Jacobian entries evaluated exactly
+  tamper_control: P -> P + xyz must break determinant constancy
+validation:
+  required:
+    - determinant_symbolically_identically_minus_two
+    - three_distinct_rational_points_one_image
+    - normalized_map_determinant_identically_one
+    - identity_padding_n4_n5_preserves_determinant_and_collision
+    - cubic_fiber_identity_holds_as_polynomial_identity
+    - tamper_perturbation_breaks_constancy
+    - random_rational_points_agree_with_symbolic_determinant
+    - discovery_process_and_formalizations_recorded_not_checked
+    - no_claim_about_two_dimensional_case
+kill_criteria:
+  - symbolic determinant is not the constant -2
+  - any collision point maps anywhere other than (-1/4,0,0)
+  - normalized determinant is not identically 1
+  - identity padding changes the determinant or the collision
+  - cubic fiber identity fails as a polynomial identity
+  - tampered map keeps a constant determinant, showing the check cannot tell the map from a perturbation
+  - output presents the discovery attribution or the Lean/Isabelle formalizations as verified here
+  - output states or implies anything about the two-dimensional case being settled
+status: active
+claim_boundary: >
+  Exact rational check of one explicit polynomial map only;
+  nothing here bears on the open two-dimensional Jacobian
+  conjecture, re-runs the Lean or Isabelle/HOL formalizations, or
+  verifies how the map was found.
+notes:
+  - 'Trigger was an Instagram reel (@omen_automations, 2026-12-22) printing this formula as a 2026 result breaking an 87-year-old conjecture; full verdicts in docs/jacobian-claimcheck.md.'
+  - 'Same announcer as riemann-0001 (Alpoge), opposite check shape: there the packet records a machine check too large to re-run in the sandbox, here the whole certificate is one determinant identity and three rational points, re-run exactly in milliseconds.'
+  - 'The cubic identity A x^3 + (4-3qr) x - 2r = 0 with A = 27p^2r^2 - 18pqr + 16p + q^3r - q^2 bounds distinct x-coordinates in a fiber; at the collision target it is -4x^3 + 4x with roots 0, 1, -1. Generic fiber degree 3 is reported in sources and recorded, not re-derived as a field-extension statement here.'
+  - 'Implementation in src/gaugegap/jacobian_check.py; evidence in evidence/jacobian-0001.audit.json.'
