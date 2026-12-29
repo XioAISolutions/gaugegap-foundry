@@ -1,0 +1,80 @@
+id: topobracket-0001
+track: ClaimCheck Forge
+model: reel_arithmetic_plus_2d_simp_toy_plus_derating_and_buckling_estimates
+scope: finite audit of the @omen_automations reel of 2026-12-22 (four roughly 317 g PLA brackets, simulated loads flat 88 kg, lattice 255 kg, classic rib 737 kg buckling, AI topology-optimized 1,610 kg, solid PLA 50 MPa, simulated not measured) -- arithmetic, a 2D linear-elastic SIMP toy, stated derating scenarios and a classical plate-buckling estimate only; creator geometry, mesh and load case were not published and are not reproduced
+claim: >
+  The reel's headline ratio is baseline-dependent arithmetic:
+  1,610 kg is 18.3x the flat bracket but 2.18x the engineer-drawn
+  classic rib and 6.31x the lattice, at a reported
+  strength-to-weight of about 5.08 kg per gram. The direction of
+  the result is consistent with topology optimization as an
+  established method (Bendsøe and Kikuchi 1988; SIMP, Bendsøe
+  1989): in an independent 2D SIMP toy at equal mass fraction
+  0.4, the optimized cantilever is about 6.1x stiffer than a
+  flat strip, 3.0x stiffer than a lattice grid and 2.9x stiffer
+  than a rib-like baseline in linear-elastic compliance, which
+  is not a failure load. Printed-PLA derating scenarios put a
+  real print of the reported shape at roughly 490-1,230 kg
+  rather than the simulated 1,610 kg, and classical plate
+  buckling makes a thin rib buckling below the 50 MPa material
+  strength plausible. This claim is about finite auditability
+  only.
+prediction:
+  observable: reel_arithmetic_toy_simp_derating_buckling_audit
+  expected_shape:
+    mass_g_each_about: 317
+    ai_vs_flat: 18.295
+    ai_vs_lattice: 6.314
+    ai_vs_classic_rib: 2.185
+    ai_kg_per_gram: 5.079
+    fem_over_euler_bernoulli_tip_ratio_about: 1.013
+    toy_grid: [24, 12]
+    toy_volume_fraction: 0.4
+    toy_simp_compliance_about: 122.5
+    toy_stiffness_vs_flat_strip_about: 6.09
+    toy_stiffness_vs_lattice_grid_about: 3.02
+    toy_stiffness_vs_rib_like_about: 2.93
+    derated_real_print_range_kg_about: [487, 1232]
+    plate_buckling_t3mm_b60mm_mpa_about: 31.9
+    reel_loads_status: reported_not_checked
+    creator_simulation_rerun: not_run
+    printed_bracket_measured: not_run
+controls:
+  source: '@omen_automations reel 2026-12-22, caption and transcript as saved in the commissioning workspace'
+  creator_disclosure: simulated not measured, solid PLA 50 MPa, load spread evenly, real print likely less
+  toy_element: Q4 plane stress, unit square, unit thickness, E=1, nu=0.3
+  toy_solver: Jacobi-preconditioned conjugate gradient, element-wise matvec, tolerance 1e-8
+  toy_load_case: left edge clamped, unit downward point load at right-edge middle node
+  toy_simp: penalization 3, sensitivity filter radius 1.5 elements, move limit 0.2, 30 iterations, volume fraction 0.4
+  derating_factors: stated scenario assumptions anchored to published printed-PLA measurements, listed in the checker
+  buckling_model: simply supported plate k=4, E=3400 MPa, nu=0.35, illustrative rib dimensions
+validation:
+  required:
+    - reel_ratios_match_closed_form_arithmetic
+    - fem_tip_deflection_within_10_percent_of_euler_bernoulli
+    - simp_compliance_improves_over_iterations_at_held_volume_fraction
+    - simp_beats_equal_mass_flat_lattice_and_rib_baselines_in_compliance
+    - derating_scenarios_monotonic_and_below_simulated_load
+    - thin_rib_plate_buckling_below_50mpa_in_model
+    - reel_numbers_recorded_not_checked
+    - no_creator_simulation_or_printed_part_claimed
+kill_criteria:
+  - arithmetic shows the AI shape is about 18x the classic rib rather than about 2.2x
+  - toy FEM tip deflection disagrees with Euler-Bernoulli by more than 10 percent on the solid beam check
+  - SIMP toy fails to beat the equal-mass flat, lattice or rib-like baseline in compliance
+  - derating scenarios place a real print at or above the simulated 1,610 kg
+  - output presents the reel loads, geometry or optimizer authorship as verified
+  - output presents toy compliance ratios as failure-load ratios for the creator bracket
+status: active
+claim_boundary: >
+  Finite arithmetic, a 2D linear-elastic SIMP toy, stated
+  printed-PLA derating scenarios and a classical plate-buckling
+  estimate only; nothing here reproduces the creator's 3D
+  simulation or measures a printed bracket, and reel numbers
+  without published geometry are recorded as
+  reported_not_checked.
+notes:
+  - 'Topology optimization dates to Bendsøe and Kikuchi 1988 (homogenization) with SIMP following in 1989; the reel itself calls it a known engineering method, so the new element claimed is an LLM writing the optimizer, which this packet records as a creator statement, not a checked fact.'
+  - 'Toy compliance ratios are stiffness ratios under one linear load case. Failure loads depend on stress concentration, buckling, layer adhesion and defects, none of which the toy models; the derating and buckling sections exist to keep that gap visible.'
+  - 'Unlike ariadne-0001 (accounting audit) this packet runs a small version of the actual method: the same SIMP loop the reel describes in words, at toy scale, against equal-mass baselines.'
+  - 'Implementation in src/gaugegap/topobracket_check.py; evidence in evidence/topobracket-0001.audit.json.'
