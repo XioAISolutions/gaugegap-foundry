@@ -1,0 +1,263 @@
+{
+  "id": "topobracket-0001",
+  "checked_at": "2026-12-23",
+  "claim_boundary": "Finite arithmetic, a 2D linear-elastic SIMP toy, stated printed-PLA derating scenarios and a classical plate-buckling estimate only; nothing here reproduces the creator's 3D simulation or measures a printed bracket, and reel numbers without published geometry are recorded as reported_not_checked.",
+  "source": "@omen_automations reel, 2026-12-22; caption and transcript as saved in the commissioning workspace",
+  "reel_numbers_status": "reported_not_checked",
+  "reel_reported": {
+    "mass_g_each_about": 317.0,
+    "simulated_loads_kg": {
+      "flat": 88.0,
+      "lattice": 255.0,
+      "classic_rib": 737.0,
+      "ai_topology_optimized": 1610.0
+    },
+    "material": "solid PLA, 50 MPa, load spread evenly, simulated not measured (creator disclosure)",
+    "optimizer": "Claude wrote the optimizer; simulate, delete non-load-bearing material, move material to weakest spot, iterate; attempt 9 won (creator statement)"
+  },
+  "reel_arithmetic": {
+    "ratios": {
+      "ai_vs_flat": 18.295454545454547,
+      "ai_vs_lattice": 6.313725490196078,
+      "ai_vs_classic_rib": 2.1845318860244234,
+      "classic_rib_vs_flat": 8.375,
+      "lattice_vs_flat": 2.897727272727273,
+      "ordering_flat_lt_lattice_lt_rib_lt_ai": true
+    },
+    "strength_to_weight": {
+      "flat": {
+        "load_kg": 88.0,
+        "kg_per_gram": 0.277602523659306,
+        "times_own_weight": 277.602523659306
+      },
+      "lattice": {
+        "load_kg": 255.0,
+        "kg_per_gram": 0.804416403785489,
+        "times_own_weight": 804.4164037854889
+      },
+      "classic_rib": {
+        "load_kg": 737.0,
+        "kg_per_gram": 2.324921135646688,
+        "times_own_weight": 2324.9211356466876
+      },
+      "ai_topology_optimized": {
+        "load_kg": 1610.0,
+        "kg_per_gram": 5.078864353312303,
+        "times_own_weight": 5078.864353312303
+      }
+    }
+  },
+  "fem_analytic_check": {
+    "grid": [
+      30,
+      6
+    ],
+    "fem_tip_deflection": 506.6526706016583,
+    "euler_bernoulli_tip_deflection": 500.0,
+    "ratio_fem_over_eb": 1.0133053412033166,
+    "compliance": 506.6526706016583,
+    "cg_iterations": 108
+  },
+  "toy_simp": {
+    "grid": [
+      24,
+      12
+    ],
+    "volume_fraction": 0.4,
+    "iterations": 30,
+    "load": "unit downward point load, right-edge middle node; left edge clamped",
+    "objective": "linear-elastic compliance (lower is stiffer); not a failure load",
+    "baselines": {
+      "flat_strip": {
+        "compliance": 746.2233411900269,
+        "volume_fraction_actual": 0.4
+      },
+      "lattice_grid": {
+        "compliance": 369.5657733468632,
+        "volume_fraction_actual": 0.4000000000000001
+      },
+      "rib_like": {
+        "compliance": 358.5280470469194,
+        "volume_fraction_actual": 0.4
+      },
+      "uniform_density": {
+        "compliance": 606.1941172855152,
+        "volume_fraction_actual": 0.4
+      }
+    },
+    "simp_final_compliance": 122.53799134615748,
+    "simp_compliance_history": [
+      606.1941172855152,
+      389.9679649615873,
+      280.4322251359462,
+      229.73057923309838,
+      210.62209766592034,
+      196.8082688331111,
+      187.08252801801527,
+      177.68347027024615,
+      171.06779156667835,
+      164.28107552459892,
+      158.9844358410465,
+      153.58831523190167,
+      148.88356997941958,
+      144.34059523748707,
+      140.20605012988497,
+      136.6834989773666,
+      133.54119554864752,
+      131.08200796274483,
+      128.9377486967712,
+      127.38472729139073,
+      126.08932233259881,
+      125.19923213250178,
+      124.45772380810406,
+      123.96308692622314,
+      123.54141007199884,
+      123.26815171530174,
+      123.02369329090774,
+      122.87023917182769,
+      122.72246425961049,
+      122.63298158014173,
+      122.53799134615748
+    ],
+    "simp_volume_fraction_actual": 0.4000000000000001,
+    "stiffness_ratio_vs_baseline": {
+      "flat_strip": 6.089730482704104,
+      "lattice_grid": 3.015928115737405,
+      "rib_like": 2.925852163139461,
+      "uniform_density": 4.9469891796502345
+    },
+    "simp_shape_ascii": [
+      "################+.......",
+      "#####+++++++#####+......",
+      "..+###+....+#+++###+....",
+      "...+###+..+#+...++###+..",
+      ".....+###+##+.....+####+",
+      "......+####+........+###",
+      "......+####+........+###",
+      ".....+###+##+.....+####+",
+      "...+###+..+#+...++###+..",
+      "..+###+....+#+++###+....",
+      "#####+++++++#####+......",
+      "################+......."
+    ],
+    "uniform_density_caveat": "uniform density 0.4 carries SIMP penalization (stiffness scales as density^3), so its compliance is not a solid-material baseline; flat_strip, lattice_grid and rib_like are the solid equal-mass comparisons"
+  },
+  "derating": {
+    "best_case_print": {
+      "factors": {
+        "layer_adhesion_orientation": 0.9,
+        "voids_infill": 1.0,
+        "load_concentration_defects": 0.85
+      },
+      "description": "fully solid, load carried in-plane, even load spread close to the simulation",
+      "combined_factor": 0.765,
+      "derated_load_kg": 1231.65
+    },
+    "typical_print": {
+      "factors": {
+        "layer_adhesion_orientation": 0.75,
+        "voids_infill": 0.85,
+        "load_concentration_defects": 0.75
+      },
+      "description": "mixed orientation, near-solid infill, ordinary stress concentrations and defects",
+      "combined_factor": 0.47812499999999997,
+      "derated_load_kg": 769.78125
+    },
+    "poor_print": {
+      "factors": {
+        "layer_adhesion_orientation": 0.62,
+        "voids_infill": 0.75,
+        "load_concentration_defects": 0.65
+      },
+      "description": "layers pulled across the load path, voids, sharp concentrations",
+      "combined_factor": 0.30224999999999996,
+      "derated_load_kg": 486.62249999999995
+    },
+    "range_kg": [
+      486.62249999999995,
+      1231.65
+    ]
+  },
+  "buckling": {
+    "model": "simply supported plate, k=4, E=3400 MPa, nu=0.35; rib dimensions illustrative, not published",
+    "cases": {
+      "t2mm_b60mm": {
+        "thickness_mm": 2.0,
+        "width_mm": 60.0,
+        "buckling_stress_mpa": 14.163408236236705,
+        "below_50mpa_material_strength": true
+      },
+      "t3mm_b60mm": {
+        "thickness_mm": 3.0,
+        "width_mm": 60.0,
+        "buckling_stress_mpa": 31.86766853153259,
+        "below_50mpa_material_strength": true
+      },
+      "t4mm_b60mm": {
+        "thickness_mm": 4.0,
+        "width_mm": 60.0,
+        "buckling_stress_mpa": 56.65363294494682,
+        "below_50mpa_material_strength": false
+      },
+      "t3mm_b40mm": {
+        "thickness_mm": 3.0,
+        "width_mm": 40.0,
+        "buckling_stress_mpa": 71.70225419594831,
+        "below_50mpa_material_strength": false
+      },
+      "t5mm_b60mm": {
+        "thickness_mm": 5.0,
+        "width_mm": 60.0,
+        "buckling_stress_mpa": 88.5213014764794,
+        "below_50mpa_material_strength": false
+      }
+    },
+    "thickness_over_width_at_50mpa": 0.06262963214505038,
+    "reading": "ribs thinner than about 0.063 of their width buckle elastically below the 50 MPa material strength in this model, so a buckling failure of the classic rib before material failure is plausible for thin ribs"
+  },
+  "not_checked": [
+    "creator geometry, mesh, boundary conditions and failure criterion (not published); reel loads are reported_not_checked",
+    "whether Claude in fact wrote the optimizer, and attempts 1-8 (creator statement only)",
+    "any printed bracket or measured failure load",
+    "3D effects, stress-based failure, fatigue, creep and temperature (toy is 2D linear-elastic compliance only)"
+  ],
+  "kill_criteria": [
+    {
+      "criterion": "ai_vs_flat_ratio_is_about_18x",
+      "passed": true
+    },
+    {
+      "criterion": "ai_vs_rib_ratio_is_about_2p2x_not_18x",
+      "passed": true
+    },
+    {
+      "criterion": "fem_tip_deflection_within_10pct_of_euler_bernoulli",
+      "passed": true
+    },
+    {
+      "criterion": "simp_compliance_improves_over_iterations",
+      "passed": true
+    },
+    {
+      "criterion": "simp_beats_equal_mass_flat_lattice_and_rib_baselines",
+      "passed": true
+    },
+    {
+      "criterion": "simp_volume_fraction_held",
+      "passed": true
+    },
+    {
+      "criterion": "derating_range_below_reported_simulated_load",
+      "passed": true
+    },
+    {
+      "criterion": "thin_rib_buckles_below_material_strength_in_model",
+      "passed": true
+    },
+    {
+      "criterion": "reel_numbers_recorded_not_checked",
+      "passed": true
+    }
+  ],
+  "passed": true
+}
