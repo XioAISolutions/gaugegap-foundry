@@ -329,7 +329,7 @@ Complete installation guide: [`docs/INSTALL.md`](INSTALL.md) (434 lines)
 
 ```bash
 # Clone repository
-git clone https://github.com/yourusername/gaugegap-foundry.git
+git clone https://github.com/XioAISolutions/gaugegap-foundry.git
 cd gaugegap-foundry
 
 # Install base + quantum dependencies
@@ -748,7 +748,7 @@ If you use this quantum MVP infrastructure in your research, please cite:
   title = {GaugeGap Foundry: Quantum MVP Infrastructure},
   author = {GaugeGap Team},
   year = {2026},
-  url = {https://github.com/yourusername/gaugegap-foundry},
+  url = {https://github.com/XioAISolutions/gaugegap-foundry},
   note = {Production-ready quantum infrastructure for Millennium Prize-adjacent benchmarks}
 }
 ```

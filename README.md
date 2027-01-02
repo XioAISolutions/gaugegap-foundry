@@ -48,6 +48,8 @@
 
 ---
 
+**New here? Follow [START_HERE.md](START_HERE.md) for a 5-minute install and first run with no quantum-hardware account.**
+
 ## 🎯 What this repository is
 
 GaugeGap Foundry is a single laboratory for several kinds of finite scientific experiments:

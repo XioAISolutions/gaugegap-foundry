@@ -384,7 +384,7 @@ If you use this SU(3) implementation in your research, please cite:
   title = {GaugeGap-0005: Finite-Lattice SU(3) Pure Gauge Theory},
   author = {GaugeGap Foundry Team},
   year = {2026},
-  url = {https://github.com/yourusername/gaugegap-foundry},
+  url = {https://github.com/XioAISolutions/gaugegap-foundry},
   note = {Finite-system SU(3) gauge benchmark, NOT Yang-Mills resolution}
 }
 ```

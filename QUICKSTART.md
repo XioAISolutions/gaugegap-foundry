@@ -1,3 +1,5 @@
+> **Note:** the emulator example below currently fails (`--emulator-only` is not a valid flag; `--sizes 4` hits the 12-qubit dense limit), and `scripts/visualize_results.py` and `scripts/generate_report.py` are not in the repository. For a working first run, use [START_HERE.md](START_HERE.md).
+
 # One-Day Quickstart: Run Your First Quantum Experiment
 
 **Goal**: Get from zero to first quantum hardware result in one day.
@@ -8,7 +10,7 @@
 
 ```bash
 # 1. Clone repository (2 minutes)
-git clone https://github.com/yourusername/gaugegap-foundry.git
+git clone https://github.com/XioAISolutions/gaugegap-foundry.git
 cd gaugegap-foundry
 
 # 2. Install everything (5 minutes)
@@ -46,7 +48,7 @@ python scripts/run_gaugegap_complete.py \
     --field-points 3 \
     --provider quantinuum \
     --backend H2-1 \
-    --emulator-only \
+    --no-hardware \
     --output-dir results/day1
 
 # Check results
@@ -193,7 +195,7 @@ cat logs/gaugegap_complete.log
 # Run tests
 pytest tests/ -v -k "test_providers"
 
-# Open issue: https://github.com/yourusername/gaugegap-foundry/issues
+# Open issue: https://github.com/XioAISolutions/gaugegap-foundry/issues
 ```
 
 ---
@@ -229,4 +231,4 @@ pytest tests/ -v -k "test_providers"
 
 **Everything is automated. Just run the commands.**
 
-Start now: `git clone https://github.com/yourusername/gaugegap-foundry.git`
+Start now: `git clone https://github.com/XioAISolutions/gaugegap-foundry.git`
